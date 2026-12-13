@@ -33,7 +33,7 @@
                 </div>
                 <div class="column">
                   <icon-button
-                    :iconName="$options.icons.unfavorite"
+                    :iconName="$options.icons.favorite"
                     :buttonClasses="'button--secondary'"
                     title="Remove channel from favorites"
                     @click.native="unfavoriteChannel(favorite)"
