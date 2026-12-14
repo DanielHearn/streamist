@@ -50,6 +50,8 @@ test('expect history validator to validate on correct history', async () => {
     {
       id: 'id',
       streamName: 'stream',
+      provider: 'youtube',
+      streamType: 'channel',
       dateAdded: 'Wed Feb 27 2019 21:33:28 GMT+0000'
     },
     {

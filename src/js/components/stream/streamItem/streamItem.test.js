@@ -39,6 +39,45 @@ describe('StreamItem', () => {
     )
   })
 
+  test('YouTube live stream player', () => {
+    const youtubeStream = Object.assign({}, streamItem, {
+      streamName: 'dQw4w9WgXcQ',
+      provider: 'youtube',
+      streamType: 'video'
+    })
+    wrapper.setProps({ stream: youtubeStream })
+
+    expect(wrapper.vm.streamUrl).toBe(
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    )
+    expect(wrapper.find('iframe').attributes('src')).toContain(
+      'youtube.com/embed/dQw4w9WgXcQ'
+    )
+    expect(wrapper.find('.provider-logo').attributes('alt')).toBe('YouTube')
+    expect(wrapper.find(`#${streamItem.embedPlayerID}`).exists()).toBe(false)
+  })
+
+  test('YouTube channel embeds its live stream', () => {
+    wrapper.setProps({
+      stream: Object.assign({}, streamItem, {
+        streamName: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
+        provider: 'youtube',
+        streamType: 'channel'
+      })
+    })
+
+    expect(wrapper.vm.streamUrl).toBe(
+      'https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw/live'
+    )
+    expect(wrapper.find('iframe').attributes('src')).toContain(
+      'youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw'
+    )
+  })
+
+  test('shows the Twitch logo for legacy streams', () => {
+    expect(wrapper.find('.provider-logo').attributes('alt')).toBe('Twitch')
+  })
+
   test('favorited', () => {
     expect(wrapper.vm.favorited).toBe(false)
 

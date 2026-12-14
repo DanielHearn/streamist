@@ -10,13 +10,12 @@
         <h2 class="title">Streamist</h2>
       </div>
       <div class="nav-center">
-        <input-form
-          :placeholder="$store.state.smallInterface ? 'Channel' : 'Twitch channel'"
+        <stream-input
           class="channel-input"
-          :buttonText="'Watch'"
-          :buttonIconName="$store.state.smallInterface ? 'play' : ''"
+          :warning="!!streamInputError"
           v-on:submit="addStream"
-        ></input-form>
+        ></stream-input>
+        <p v-if="streamInputError" class="input-error" role="alert">{{ streamInputError }}</p>
       </div>
       <div class="nav-right">
         <icon-button
@@ -33,10 +32,10 @@
           @click.native="toggleFullscreen"
         />
         <icon-button
-          :disabled="!$store.state.streams.length"
-          :iconName="$store.state.options.chatVisible && $store.state.streams.length ? $options.icons.chat_closed : $options.icons.chat"
+          :disabled="!twitchStreams.length"
+          :iconName="$store.state.options.chatVisible && twitchStreams.length ? $options.icons.chat_closed : $options.icons.chat"
           :buttonClasses="'button--secondary'"
-          :title="$store.state.options.chatVisible ? 'Close Chat' : 'Open Chat'"
+          :title="$store.state.options.chatVisible && twitchStreams.length ? 'Close Chat' : 'Open Chat'"
           @click.native="toggleChat"
         />
       </div>
@@ -109,17 +108,17 @@
           <section slot="placeholder" class="intro-content">
             <div class="intro-info">
               <h1 class="intro-title">Streamist</h1>
-              <h2 class="intro-subheading">Multiple Twitch Stream Viewer</h2>
+              <h2 class="intro-subheading">Multiple Twitch and YouTube Live Viewer</h2>
               <p
                 class="intro-text"
-              >Click one of the popular streams below or enter a twitch channel above.</p>
+              >Click one of the popular streams below, enter a Twitch channel, or paste a YouTube live video URL or channel ID above.</p>
             </div>
             <popular-streams/>
           </section>
         </stream-list>
         <chats
-          v-if="$store.state.streams.length"
-          :streams="$store.state.streams"
+          v-if="twitchStreams.length"
+          :streams="twitchStreams"
           :chats-visible="$store.state.options.chatVisible"
         ></chats>
       </div>

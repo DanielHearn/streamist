@@ -1,23 +1,27 @@
 import draggable from 'vuedraggable'
 import MenuItem from './../../menu/menuItem/MenuItem.vue'
-import StandardButton from './../../inputs/buttons/standardButton/StandardButton.vue'
+import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
+import StreamInput from './../../streamInput/StreamInput.vue'
 import ItemList from './../../list/list/ItemList.vue'
 import ListItem from './../../list/listItem/ListItem.vue'
-import InputForm from './../../inputs/inputForm/InputForm.vue'
 
 import Icons from '../../../icons/icons'
-import { generateID, createStreamObject } from '../../../utilities/utilities'
+import {
+  generateID,
+  createStreamObject,
+  parseStreamInput
+} from '../../../utilities/utilities'
 
 export default {
   name: 'stream-menu',
   components: {
     MenuItem,
-    StandardButton,
     ItemList,
     ListItem,
     IconButton,
-    InputForm,
+    ProviderLogo,
+    StreamInput,
     draggable
   },
   icons: Icons,
@@ -41,7 +45,8 @@ export default {
   data: function () {
     return {
       orderedStreams: this.streams.slice(),
-      drag: false
+      drag: false,
+      inputError: ''
     }
   },
   computed: {
@@ -49,7 +54,7 @@ export default {
       const favoritedStreams = {}
       this.favorites.forEach(favorite => {
         if (favorite.streamName) {
-          favoritedStreams[favorite.streamName] = true
+          favoritedStreams[`${favorite.provider || 'twitch'}:${favorite.streamName}`] = true
         }
       })
       return favoritedStreams
@@ -66,10 +71,28 @@ export default {
     }
   },
   methods: {
-    addStream: function (streamName) {
-      const streamObj = createStreamObject(streamName, generateID())
+    addStream: function (streamInput) {
+      const parsedStream = parseStreamInput(
+        streamInput.value,
+        streamInput.provider
+      )
+      if (!parsedStream) {
+        this.inputError =
+          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+        return
+      }
+      this.inputError = ''
+      const streamObj = createStreamObject(
+        parsedStream.streamName,
+        generateID(),
+        parsedStream.provider === 'twitch' ? undefined : parsedStream.provider,
+        parsedStream.streamType
+      )
       this.$store.commit('addStream', streamObj)
       this.$store.commit('addStreamToHistory', streamObj)
+    },
+    isFavorited: function (stream) {
+      return !!this.favorited[`${stream.provider || 'twitch'}:${stream.streamName}`]
     },
     removeStream: function (stream) {
       this.$store.commit('removeStream', stream)

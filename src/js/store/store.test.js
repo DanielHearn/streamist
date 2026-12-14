@@ -181,6 +181,26 @@ test('add stream to history', () => {
   expect(state.streamHistory).toEqual([stream])
 })
 
+test('history keeps same-named streams from different providers', () => {
+  const state = cloneDeep(defaultData)
+  const twitchStream = {
+    streamName: 'same-name',
+    id: 'twitch-id',
+    dateAdded: '2022-01-01T00:00:00.000Z'
+  }
+  const youtubeStream = {
+    streamName: 'same-name',
+    provider: 'youtube',
+    id: 'youtube-id',
+    dateAdded: '2022-01-02T00:00:00.000Z'
+  }
+
+  addStreamToHistory(state, twitchStream)
+  addStreamToHistory(state, youtubeStream)
+
+  expect(state.streamHistory).toHaveLength(2)
+})
+
 test('set history', () => {
   const state = cloneDeep(defaultData)
   const favorites = [

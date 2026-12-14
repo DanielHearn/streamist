@@ -64,12 +64,11 @@ describe('LayoutDemo', () => {
     expect(wrapper.vm.layoutClass).toBe('layout-demo--layout-test')
   })
 
-  test('smallInterface', () => {
-    expect(wrapper.find('.column .button--icon').exists()).toBe(false)
-
-    wrapper.setProps({ smallInterface: true })
-
+  test('uses the icon button at every screen size', () => {
     expect(wrapper.find('.column .button--icon').exists()).toBe(true)
+    expect(wrapper.find('.column .button--icon').attributes('title')).toBe(
+      'Set Layout'
+    )
   })
 
   test('change-layout', () => {

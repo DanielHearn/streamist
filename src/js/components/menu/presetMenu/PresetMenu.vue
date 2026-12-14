@@ -9,8 +9,8 @@
         <input-form
           v-on:submit="createPreset"
           placeholder="Preset Name"
-          :buttonText="'Create'"
-          :buttonIconName="smallInterface ? 'add' : ''"
+          button-icon-name="add"
+          button-title="Create preset"
         ></input-form>
       </div>
       <div class="menu-item-row">

@@ -50,9 +50,50 @@ describe('StreamMenu', () => {
     store.commit('setStreams', [])
     expect(store.state.streams.length).toBe(0)
 
-    wrapper.vm.addStream('twitch')
+    wrapper.vm.addStream({ value: 'twitch', provider: 'twitch' })
     expect(store.state.streams.length).toBe(1)
     expect(store.state.streams[0].streamName).toBe('twitch')
+  })
+
+  test('add YouTube live URL', () => {
+    store.commit('setStreams', [])
+
+    wrapper.vm.addStream({
+      value: 'https://www.youtube.com/live/dQw4w9WgXcQ',
+      provider: 'youtube'
+    })
+
+    expect(store.state.streams[0].streamName).toBe('dQw4w9WgXcQ')
+    expect(store.state.streams[0].provider).toBe('youtube')
+    expect(store.state.streams[0].streamType).toBe('video')
+    expect(wrapper.vm.inputError).toBe('')
+  })
+
+  test('adds a YouTube channel ID', () => {
+    store.commit('setStreams', [])
+
+    wrapper.vm.addStream({
+      value: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
+      provider: 'youtube'
+    })
+
+    expect(store.state.streams[0]).toMatchObject({
+      streamName: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
+      provider: 'youtube',
+      streamType: 'channel'
+    })
+  })
+
+  test('rejects a YouTube search URL', () => {
+    store.commit('setStreams', [])
+
+    wrapper.vm.addStream({
+      value: 'https://www.youtube.com/results?search_query=yogscast',
+      provider: 'youtube'
+    })
+
+    expect(store.state.streams).toHaveLength(0)
+    expect(wrapper.vm.inputError).toBeTruthy()
   })
 
   test('removeStream', () => {

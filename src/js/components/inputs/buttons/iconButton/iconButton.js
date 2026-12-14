@@ -21,6 +21,11 @@ export default {
       type: String,
       required: false
     },
+    title: {
+      default: '',
+      type: String,
+      required: false
+    },
     iconClasses: {
       default: '',
       type: String,

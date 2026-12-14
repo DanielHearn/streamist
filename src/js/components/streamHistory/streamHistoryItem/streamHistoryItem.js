@@ -1,16 +1,16 @@
 import { distanceInWordsStrict } from 'date-fns'
-import StandardButton from './../../inputs/buttons/standardButton/StandardButton.vue'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
 import ListItem from './../../list/listItem/ListItem.vue'
+import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
 
 import Icons from './../../../icons'
 
 export default {
   name: 'stream-history-item',
   components: {
-    StandardButton,
     ListItem,
-    IconButton
+    IconButton,
+    ProviderLogo
   },
   props: {
     history: {
@@ -40,7 +40,7 @@ export default {
   },
   methods: {
     loadSelectedHistory: function () {
-      this.$store.commit('addStreamFromName', this.history.streamName)
+      this.$store.commit('addStreamFromName', this.history)
     }
   }
 }

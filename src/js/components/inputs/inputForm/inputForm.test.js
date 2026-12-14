@@ -40,10 +40,15 @@ describe('InputForm', () => {
   })
 
   test('buttonIconName', () => {
-    wrapper.setProps({ buttonIconName: 'play', buttonText: '' })
+    wrapper.setProps({
+      buttonIconName: 'play',
+      buttonText: '',
+      buttonTitle: 'Watch stream'
+    })
     const iconButton = wrapper.find('button')
 
     expect(iconButton.attributes('class')).toContain('button--icon')
     expect(iconButton.text()).toBe(Icons.play)
+    expect(iconButton.attributes('aria-label')).toBe('Watch stream')
   })
 })

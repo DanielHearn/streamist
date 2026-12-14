@@ -1,12 +1,14 @@
 import ControlBar from './../../controlBar/ControlBar.vue'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
+import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
 import Icons from './../../../icons'
 
 export default {
   name: 'stream-item',
   components: {
     ControlBar,
-    IconButton
+    IconButton,
+    ProviderLogo
   },
   props: {
     stream: {
@@ -42,19 +44,43 @@ export default {
       playerEmbed: {},
       player: {},
       displayControls: false,
+      playerRefreshKey: 0,
       componentHover: false,
       componentHoverTracker: 0
     }
   },
   computed: {
+    streamProvider: function () {
+      return this.stream.provider || 'twitch'
+    },
+    streamLabel: function () {
+      const providerLabel =
+        this.streamProvider === 'youtube' ? 'YouTube Live' : 'Twitch'
+      return `${providerLabel}: ${this.stream.streamName}`
+    },
     streamUrl: function () {
+      if (this.streamProvider === 'youtube') {
+        return this.stream.streamType === 'channel'
+          ? `https://www.youtube.com/channel/${this.stream.streamName}/live`
+          : `https://www.youtube.com/watch?v=${this.stream.streamName}`
+      }
       return `https://www.twitch.tv/${this.stream.streamName}`
+    },
+    youtubeEmbedUrl: function () {
+      const mute = this.isFirstStream ? 0 : 1
+      if (this.stream.streamType === 'channel') {
+        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(
+          this.stream.streamName
+        )}&autoplay=0&mute=${mute}`
+      }
+      return `https://www.youtube.com/embed/${this.stream.streamName}?autoplay=0&mute=${mute}`
     },
     favorited: function () {
       return !!this.favorites.filter(favorite => {
         return (
           favorite.streamName.toLowerCase() ===
-          this.stream.streamName.toLowerCase()
+            this.stream.streamName.toLowerCase() &&
+          (favorite.provider || 'twitch') === this.streamProvider
         )
       }).length
     }
@@ -64,6 +90,10 @@ export default {
       this.$store.commit('removeStream', this.stream)
     },
     refresh: function () {
+      if (this.streamProvider === 'youtube') {
+        this.playerRefreshKey += 1
+        return
+      }
       const streamPlayer = document.querySelector(
         `#${this.stream.embedPlayerID}`
       )
@@ -71,6 +101,10 @@ export default {
       this.displayStream()
     },
     displayStream: function () {
+      if (this.streamProvider === 'youtube') {
+        this.displayControls = true
+        return
+      }
       try {
         this.displayControls = true
         const playerElement = document.querySelector(

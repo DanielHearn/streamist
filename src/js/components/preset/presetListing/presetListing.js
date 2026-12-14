@@ -1,20 +1,24 @@
 import draggable from 'vuedraggable'
 import InputForm from './../../inputs/inputForm/InputForm.vue'
+import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
 import ListItem from './../../list/listItem/ListItem.vue'
 import ItemList from './../../list/list/ItemList.vue'
-import StandardButton from './../../inputs/buttons/standardButton/StandardButton.vue'
 
 import Icons from './../../../icons'
-import { createStreamObject, generateID } from './../../../utilities'
+import {
+  createStreamObject,
+  generateID,
+  parseStreamInput
+} from './../../../utilities'
 
 export default {
   name: 'preset-listing',
   components: {
     draggable,
     InputForm,
+    ProviderLogo,
     IconButton,
-    StandardButton,
     ListItem,
     ItemList
   },
@@ -38,7 +42,8 @@ export default {
     return {
       orderedStreams: this.preset.streams,
       presetName: this.preset.name,
-      drag: false
+      drag: false,
+      inputError: ''
     }
   },
   computed: {
@@ -87,12 +92,21 @@ export default {
       this.$emit('edit-preset', this.preset.id)
     },
     newPresetStream: function (newPresetStreamName) {
-      if (!newPresetStreamName) {
+      const parsedStream = parseStreamInput(newPresetStreamName)
+      if (!parsedStream) {
+        this.inputError =
+          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
         return false
       }
+      this.inputError = ''
       const updatedPreset = this.preset
       updatedPreset.streams = updatedPreset.streams.concat([
-        createStreamObject(newPresetStreamName, generateID())
+        createStreamObject(
+          parsedStream.streamName,
+          generateID(),
+          parsedStream.provider === 'twitch' ? undefined : parsedStream.provider,
+          parsedStream.streamType
+        )
       ])
       this.$store.commit('updatePreset', updatedPreset)
     }

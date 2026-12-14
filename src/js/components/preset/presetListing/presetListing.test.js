@@ -102,4 +102,15 @@ describe('PresetListing', () => {
       cloneDeep(preset.streams).length + 1
     )
   })
+
+  test('new YouTube live stream keeps its provider in the preset', () => {
+    wrapper.vm.newPresetStream(
+      'https://www.youtube.com/live/dQw4w9WgXcQ'
+    )
+
+    expect(store.state.streamPresets[0].streams.slice(-1)[0]).toMatchObject({
+      streamName: 'dQw4w9WgXcQ',
+      provider: 'youtube'
+    })
+  })
 })
