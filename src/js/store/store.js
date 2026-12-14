@@ -7,6 +7,7 @@ import {
 } from './../storage'
 import { insertURLStreamParams, generateID, createStreamObject } from './../utilities'
 
+const getStreamProvider = stream => stream.provider || 'twitch'
 
 export const mutations = {
   setSmallInterface (state, value) {
@@ -22,8 +23,16 @@ export const mutations = {
     state.accessToken = accessToken
   },
 
-  addStreamFromName (state, streamName) {
-    const streamObj = createStreamObject(streamName, generateID())
+  addStreamFromName (state, stream) {
+    const streamObj =
+      typeof stream === 'string'
+        ? createStreamObject(stream, generateID())
+        : createStreamObject(
+            stream.streamName,
+            generateID(),
+            stream.provider,
+            stream.streamType
+          )
     this.commit('addStream', streamObj)
     this.commit('addStreamToHistory', streamObj)
   },
@@ -57,7 +66,10 @@ export const mutations = {
     let newHistory = state.streamHistory
     // Stop duplicate channels in history
     newHistory = newHistory.filter(streamHistory => {
-      return streamHistory.streamName !== stream.streamName
+      return (
+        streamHistory.streamName !== stream.streamName ||
+        getStreamProvider(streamHistory) !== getStreamProvider(stream)
+      )
     })
 
     // Limit the amount of history items
@@ -80,7 +92,10 @@ export const mutations = {
 
     let newFavorites = state.streamFavorites
     newFavorites = newFavorites.filter(streamFavorite => {
-      return streamFavorite.streamName !== stream.streamName
+      return (
+        streamFavorite.streamName !== stream.streamName ||
+        getStreamProvider(streamFavorite) !== getStreamProvider(stream)
+      )
     })
 
     newFavorites = newFavorites.concat([stream])
@@ -89,7 +104,10 @@ export const mutations = {
   },
   removeStreamFromFavorites: function (state, streamObj) {
     const newFavorites = state.streamFavorites.filter(streamFavorite => {
-      return streamFavorite.streamName !== streamObj.streamName
+      return (
+        streamFavorite.streamName !== streamObj.streamName ||
+        getStreamProvider(streamFavorite) !== getStreamProvider(streamObj)
+      )
     })
     state.streamFavorites = newFavorites
     setStoredFavorites(newFavorites)

@@ -18,6 +18,11 @@ export default {
       required: false,
       default: 'Add'
     },
+    buttonTitle: {
+      type: String,
+      required: false,
+      default: ''
+    },
     buttonIconName: {
       type: String,
       required: false,

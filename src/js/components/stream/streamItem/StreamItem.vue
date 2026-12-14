@@ -11,8 +11,11 @@
           class="url"
           :href="streamUrl"
           target="_blank"
-          title="Open Twitch stream"
-        >{{ stream.streamName }}</a>
+          title="Open stream"
+        >
+          <provider-logo :provider="streamProvider" />
+          <span>{{ stream.streamName }}</span>
+        </a>
         <icon-button
           :iconName="favorited ? $options.icons.favorite : $options.icons.unfavorite"
           :title="favorited ? 'Remove channel from favorites' : 'Add channel to favorites'"
@@ -35,7 +38,17 @@
     </div>
     <div class="stream-main">
       <div class="stream-overlay" :class="{active: hover}"></div>
-      <div class="stream-player" draggable="false" :id="stream.embedPlayerID"></div>
+      <div v-if="streamProvider === 'youtube'" class="stream-player">
+        <iframe
+          :key="youtubeEmbedUrl + playerRefreshKey"
+          :src="youtubeEmbedUrl"
+          :title="streamLabel"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+      <div v-else class="stream-player" draggable="false" :id="stream.embedPlayerID"></div>
     </div>
   </div>
 </template>

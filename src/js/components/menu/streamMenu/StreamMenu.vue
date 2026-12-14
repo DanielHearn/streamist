@@ -6,12 +6,11 @@
   >
     <template slot="actions">
       <div class="menu-item-row">
-        <input-form
-          placeholder="Twitch channel"
+        <stream-input
           v-on:submit="addStream"
-          :buttonText="'Add'"
-          :buttonIconName="smallInterface ? 'play' : ''"
-        ></input-form>
+          :warning="!!inputError"
+        ></stream-input>
+        <p v-if="inputError" class="input-error" role="alert">{{ inputError }}</p>
       </div>
     </template>
     <template slot="content">
@@ -34,11 +33,14 @@
             >
               <template slot="header">
                 <div class="column">
-                  <p>{{ stream.streamName }}</p>
+                  <p>
+                    <provider-logo :provider="stream.provider" />
+                    {{ stream.streamName }}
+                  </p>
                 </div>
                 <div class="column">
                   <icon-button
-                    v-if="favorited[stream.streamName]"
+                    v-if="isFavorited(stream)"
                     @click.native="unfavoriteStream(stream)"
                     :iconName="$options.icons.favorite"
                     :title="'Remove channel from favorites'"

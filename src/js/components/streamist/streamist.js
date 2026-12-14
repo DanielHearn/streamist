@@ -1,5 +1,5 @@
 import IconButton from './../inputs/buttons/iconButton/IconButton.vue'
-import InputForm from './../inputs/inputForm/InputForm.vue'
+import StreamInput from './../streamInput/StreamInput.vue'
 import ListItem from './../list/listItem/ListItem.vue'
 import ItemList from './../list/list/ItemList.vue'
 
@@ -27,7 +27,10 @@ import {
   getDefault,
   toggleFullscreen,
   getUsernameFromThumbnail,
-  shuffleArray
+  shuffleArray,
+  generateID,
+  createStreamObject,
+  parseStreamInput
 } from '../../utilities/utilities'
 import { getTopStreams, getGameInfo, getAccessToken } from '../../twitch/twitch'
 import {
@@ -47,7 +50,7 @@ export default {
   name: 'streamist-app',
   components: {
     IconButton,
-    InputForm,
+    StreamInput,
     SideMenu,
     StreamList,
     Chats,
@@ -108,12 +111,18 @@ export default {
     return {
       appHover: false,
       appHoverTracker: 0,
-      menuItemActive: false
+      menuItemActive: false,
+      streamInputError: ''
     }
   },
   computed: {
     streamsLength () {
       return this.$store.state.streams.length
+    },
+    twitchStreams () {
+      return this.$store.state.streams.filter(
+        stream => !stream.provider || stream.provider === 'twitch'
+      )
     }
   },
   watch: {
@@ -153,8 +162,29 @@ export default {
       options.navVisible = !options.navVisible
       this.$store.commit('setOptions', options)
     },
-    addStream: function (streamName) {
-      this.$store.commit('addStreamFromName', streamName)
+    addStream: function (streamInput) {
+      const parsedStream = parseStreamInput(
+        streamInput.value,
+        streamInput.provider
+      )
+      if (!parsedStream) {
+        this.streamInputError =
+          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+        return
+      }
+      this.streamInputError = ''
+      this.addStreamObject(
+        createStreamObject(
+          parsedStream.streamName,
+          generateID(),
+          parsedStream.provider === 'twitch' ? undefined : parsedStream.provider,
+          parsedStream.streamType
+        )
+      )
+    },
+    addStreamObject: function (streamObj) {
+      this.$store.commit('addStream', streamObj)
+      this.$store.commit('addStreamToHistory', streamObj)
     },
     updateStreams: function (streams) {
       this.$store.commit('setStreams', streams)
@@ -169,7 +199,33 @@ export default {
         for (const channel in channels) {
           const newChannel = channels[channel]
           if (newChannel !== '') {
-            this.addStream(newChannel)
+            if (newChannel.startsWith('youtube-channel:')) {
+              const channelId = newChannel.slice('youtube-channel:'.length)
+              if (/^UC[A-Za-z0-9_-]{22}$/.test(channelId)) {
+                this.addStreamObject(
+                  createStreamObject(
+                    channelId,
+                    generateID(),
+                    'youtube',
+                    'channel'
+                  )
+                )
+              }
+            } else if (newChannel.startsWith('youtube:')) {
+              const videoId = newChannel.slice('youtube:'.length)
+              if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+                this.addStreamObject(
+                  createStreamObject(videoId, generateID(), 'youtube', 'video')
+                )
+              }
+            } else {
+              const parsedStream = parseStreamInput(newChannel, 'twitch')
+              if (parsedStream) {
+                this.addStreamObject(
+                  createStreamObject(parsedStream.streamName, generateID())
+                )
+              }
+            }
           }
         }
         return true

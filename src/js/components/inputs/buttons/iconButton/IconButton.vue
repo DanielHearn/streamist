@@ -2,6 +2,8 @@
   <standard-button
     :disabled="disabled"
     :buttonClasses="buttonClasses"
+    :title="title || null"
+    :aria-label="title || null"
     :class="warningClass"
     class="button--icon"
   >

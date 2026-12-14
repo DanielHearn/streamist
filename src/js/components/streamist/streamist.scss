@@ -46,8 +46,8 @@ nav {
   max-height: $nav-height;
   width: 100%;
   box-sizing: border-box;
-  input[type="text"] {
-      max-width: 16rem;
+  .input-form {
+      max-width: 24rem;
   }
   div {
       display: flex;
@@ -57,6 +57,21 @@ nav {
     align-items: center;
     justify-content: center;
     min-width: 0;
+    position: relative;
+    .input-error {
+      position: absolute;
+      top: 100%;
+      margin: 0.25rem 0 0;
+      padding: 0.25rem 0.5rem;
+      background: $black-normal;
+      color: $white;
+      font-size: 0.75rem;
+      z-index: 20;
+    }
+  }
+
+  .input-error {
+    color: $white;
   }
   .nav-right {
     justify-content: flex-end;

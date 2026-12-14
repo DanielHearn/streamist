@@ -5,8 +5,7 @@
         <p>{{ layout.name }}</p>
       </div>
       <div class="column">
-        <icon-button v-if="smallInterface" :iconName="$options.icons.apply" title="Set Layout" />
-        <standard-button v-else :buttonClasses="'button--accent button--text'">Set Layout</standard-button>
+        <icon-button :iconName="$options.icons.apply" title="Set Layout" />
       </div>
     </template>
     <template slot="content">

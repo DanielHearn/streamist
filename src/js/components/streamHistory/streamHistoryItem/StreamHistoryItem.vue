@@ -2,20 +2,18 @@
   <list-item class="stream-history-item">
     <template slot="header">
       <div class="column">
-        <p>{{ history.streamName }}</p>
+        <p>
+          <provider-logo :provider="history.provider" />
+          {{ history.streamName }}
+        </p>
       </div>
       <div class="column">
         <icon-button
-          v-if="smallInterface"
           :iconName="$options.icons.play"
           :buttonClasses="'button--accent'"
+          title="Watch stream"
           @click.native="loadSelectedHistory"
         />
-        <standard-button
-          v-else
-          :buttonClasses="'button--accent button--text'"
-          @click.native="loadSelectedHistory"
-        >Watch</standard-button>
       </div>
     </template>
     <p slot="content" class="sub-text">Watched: {{ timeAdded }}</p>

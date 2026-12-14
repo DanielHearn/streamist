@@ -1,24 +1,33 @@
 import MenuItem from './../../menu/menuItem/MenuItem.vue'
-import StandardButton from './../../inputs/buttons/standardButton/StandardButton.vue'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
 import ItemList from './../../list/list/ItemList.vue'
 import ListItem from './../../list/listItem/ListItem.vue'
 import InputForm from './../../inputs/inputForm/InputForm.vue'
+import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
 
 import Icons from './../../../icons'
-import { generateID, createStreamObject } from './../../../utilities'
+import {
+  generateID,
+  createStreamObject,
+  parseStreamInput
+} from './../../../utilities'
 
 export default {
   name: 'favorites-menu',
   components: {
     MenuItem,
-    StandardButton,
     ItemList,
     ListItem,
     IconButton,
-    InputForm
+    InputForm,
+    ProviderLogo
   },
   icons: Icons,
+  data: function () {
+    return {
+      inputError: ''
+    }
+  },
   props: {
     streamFavorites: {
       default: [],
@@ -41,13 +50,30 @@ export default {
     loadFavorite: function (stream) {
       this.$store.commit(
         'addStream',
-        createStreamObject(stream.streamName, generateID())
+        createStreamObject(
+          stream.streamName,
+          generateID(),
+          stream.provider,
+          stream.streamType
+        )
       )
     },
     favoriteChannel: function (streamName) {
+      const parsedStream = parseStreamInput(streamName)
+      if (!parsedStream) {
+        this.inputError =
+          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+        return
+      }
+      this.inputError = ''
       this.$store.commit(
         'addStreamToFavorites',
-        createStreamObject(streamName, generateID())
+        createStreamObject(
+          parsedStream.streamName,
+          generateID(),
+          parsedStream.provider === 'twitch' ? undefined : parsedStream.provider,
+          parsedStream.streamType
+        )
       )
     },
     unfavoriteChannel: function (stream) {

@@ -7,11 +7,13 @@
     <template slot="actions">
       <div class="menu-item-row">
         <input-form
-          placeholder="Twitch channel"
+          placeholder="Twitch channel or YouTube channel ID / live URL"
           v-on:submit="favoriteChannel"
-          :buttonText="'Favorite'"
-          :buttonIconName="$store.state.smallInterface ? 'favorite' : ''"
+          button-icon-name="favorite"
+          button-title="Add favorite"
+          :warning="!!inputError"
         ></input-form>
+        <p v-if="inputError" class="input-error" role="alert">{{ inputError }}</p>
       </div>
       <!--<div class="menu-item-row">
         <standard-button
@@ -29,7 +31,10 @@
             <list-item v-for="favorite in orderedFavorites" :key="favorite.id">
               <template slot="header">
                 <div class="column">
-                  <p>{{ favorite.streamName }}</p>
+                  <p>
+                    <provider-logo :provider="favorite.provider" />
+                    {{ favorite.streamName }}
+                  </p>
                 </div>
                 <div class="column">
                   <icon-button
@@ -39,16 +44,11 @@
                     @click.native="unfavoriteChannel(favorite)"
                   />
                   <icon-button
-                    v-if="$store.state.smallInterface"
                     :iconName="$options.icons.play"
                     :buttonClasses="'button--accent'"
+                    title="Watch favorite"
                     @click.native="loadFavorite(favorite)"
                   />
-                  <standard-button
-                    v-else
-                    :buttonClasses="'button--accent button--text'"
-                    @click.native="loadFavorite(favorite)"
-                  >Watch</standard-button>
                 </div>
               </template>
             </list-item>

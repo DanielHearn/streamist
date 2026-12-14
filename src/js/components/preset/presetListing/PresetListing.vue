@@ -11,17 +11,12 @@
       </div>
       <div class="column">
         <icon-button
-          v-if="smallInterface"
           :iconName="$options.icons.play"
           :buttonClasses="'button--accent'"
+          :disabled="!orderedStreams.length"
+          title="Watch preset"
           @click.native="loadPreset"
         />
-        <standard-button
-          v-else
-          :buttonClasses="'button--accent button--text'"
-          :disabled="!orderedStreams.length"
-          @click.native="loadPreset"
-        >Watch</standard-button>
       </div>
     </template>
     <template slot="content">
@@ -58,10 +53,12 @@
         <p style="margin-bottom: 0.25em;" class="text-sub-heading">Streams</p>
         <input-form
           v-on:submit="newPresetStream"
-          placeholder="Channel Name"
-          :buttonText="'Add'"
-          :buttonIconName="smallInterface ? 'add' : ''"
+          placeholder="Twitch channel or YouTube channel ID / live URL"
+          button-icon-name="add"
+          button-title="Add stream to preset"
+          :warning="!!inputError"
         ></input-form>
+        <p v-if="inputError" class="text-warning" role="alert">{{ inputError }}</p>
         <item-list>
           <draggable
             v-model="orderedStreams"
@@ -79,7 +76,10 @@
             >
               <template slot="header">
                 <div class="column">
-                  <p>{{ stream.streamName }}</p>
+                  <p>
+                    <provider-logo :provider="stream.provider" />
+                    {{ stream.streamName }}
+                  </p>
                 </div>
                 <div class="column">
                   <icon-button
