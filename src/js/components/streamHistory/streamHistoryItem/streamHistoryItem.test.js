@@ -9,7 +9,10 @@ let wrapper
 let store
 const localVue = createLocalVue()
 localVue.use(Vuex)
-const historyItem = history[0]
+const historyItem = {
+  ...history[0],
+  dateAdded: new Date().toISOString()
+}
 
 describe('StreamHistoryItem', () => {
   beforeEach(() => {
@@ -36,6 +39,7 @@ describe('StreamHistoryItem', () => {
 
   test.only('history', () => {
     expect(wrapper.find('.column p').text()).toBe(historyItem.streamName)
+    expect(wrapper.vm.timeAdded).toMatch(/ ago$/)
   })
   
   test('currentDate', () => {

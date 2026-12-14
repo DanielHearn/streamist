@@ -233,7 +233,7 @@ export default {
       return false
     },
 
-    loadStoredData: function () {
+    loadStoredData: async function () {
       const storedDataFields = [
         {
           name: 'History',
@@ -269,7 +269,7 @@ export default {
 
       // Iterate through stored data and load to data if valid
       // otherwise load the default data and store it
-      storedDataFields.forEach(async field => {
+      await Promise.all(storedDataFields.map(async field => {
         let fieldLoaded = false
         const rawFieldData = field.getStored()
         if (rawFieldData) {
@@ -291,7 +291,7 @@ export default {
           const defaultFieldData = field.default
           this.$store.commit(field.set, defaultFieldData)
         }
-      })
+      }))
 
       console.groupEnd()
     },
@@ -425,16 +425,15 @@ export default {
       this.getHomePageContent()
     }
   },
-  created: function () {
+  created: async function () {
     // Load stored data and load default data if stored data isn't available
-    this.loadStoredData()
-
     this.loadAPI()
 
     // Set mobile interface on small screens
     this.checkScreenSize()
 
     // Get streams from url querystring
+    await this.loadStoredData()
     this.getURLStreamParam()
   }
 }

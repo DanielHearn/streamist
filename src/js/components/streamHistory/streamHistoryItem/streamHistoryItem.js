@@ -1,4 +1,4 @@
-import { distanceInWordsStrict } from 'date-fns'
+import { formatDistanceStrict } from 'date-fns'
 import IconButton from './../../inputs/buttons/iconButton/IconButton.vue'
 import ListItem from './../../list/listItem/ListItem.vue'
 import ProviderLogo from './../../providerLogo/ProviderLogo.vue'
@@ -31,8 +31,8 @@ export default {
   computed: {
     timeAdded: function () {
       // Show time since add e.g '1 minute ago'
-      const relativeDate = distanceInWordsStrict(
-        this.history.dateAdded,
+      const relativeDate = formatDistanceStrict(
+        new Date(this.history.dateAdded),
         this.currentDate
       )
       return `${relativeDate} ago`
