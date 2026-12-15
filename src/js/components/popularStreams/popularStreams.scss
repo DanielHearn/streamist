@@ -7,6 +7,21 @@
     overflow: hidden;
     height: 100%;
     width: 100%;
+    &.popular-streams--single-column {
+        .popular-streams-list {
+            grid-template-columns: 1fr;
+        }
+        .popular-streams-item-container {
+            display: flex;
+            flex-direction: column;
+            height: 18em;
+        }
+        .popular-streams-item {
+            flex: 0 0 auto;
+            width: 100%;
+            min-height: 0;
+        }
+    }
     .popular-streams-list {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -49,6 +64,8 @@
           display: flex;
           flex-direction: column;
           justify-content: flex-end;
+          min-width: 0;
+          color: $white;
           border: 0;
           border-radius: 0 0 9px 9px;
           background: $black-normal;
@@ -64,12 +81,15 @@
                 text-align: left;
                 display: flex;
                 align-items: center;
+                min-width: 0;
+                flex: 1 1 auto;
                 color: $very-off-white;
               }
               .viewer {
                 text-align: right;
                 display: flex;
                 align-items: center;
+                flex: 0 0 auto;
                 color: $very-off-white;
                 letter-spacing: $letter-spacing;
               }

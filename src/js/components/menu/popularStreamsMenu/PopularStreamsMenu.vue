@@ -6,7 +6,7 @@
   >
     <template slot="content">
       <div class="menu-item-row no-scroll">
-        <popular-streams/>
+        <popular-streams :compact="true"/>
       </div>
     </template>
   </menu-item>

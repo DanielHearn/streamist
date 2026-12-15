@@ -6,6 +6,12 @@ import LanguageSelection from './../languageSelection/LanguageSelection.vue'
 
 export default {
     name: 'popular-streams',
+    props: {
+        compact: {
+            type: Boolean,
+            default: false
+        }
+    },
     components: {
         ItemList,
         ListItem,

@@ -1,5 +1,5 @@
 <template>
-    <div class="popular-streams" v-bind:class="{ 'popular-streams--placeholder': !$store.state.popularStreams.length }" >
+    <div class="popular-streams" v-bind:class="{ 'popular-streams--placeholder': !$store.state.popularStreams.length, 'popular-streams--single-column': compact }" >
         <language-selection />
         <item-list :layout="'grid'" class="popular-streams-list" v-if="$store.state.popularStreams.length">
             <div
