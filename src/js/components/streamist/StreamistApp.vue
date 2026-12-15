@@ -107,11 +107,8 @@
         >
           <section slot="placeholder" class="intro-content">
             <div class="intro-info">
+              <span class="intro-eyebrow">Multiple Live streams</span>
               <h1 class="intro-title">Streamist</h1>
-              <h2 class="intro-subheading">Multiple Twitch and YouTube Live Viewer</h2>
-              <p
-                class="intro-text"
-              >Click one of the popular streams below, enter a Twitch channel, or paste a YouTube live video URL or channel ID above.</p>
             </div>
             <popular-streams/>
           </section>

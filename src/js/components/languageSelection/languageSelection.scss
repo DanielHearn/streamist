@@ -4,13 +4,17 @@
 .language-selection {
     display: flex;
     flex-direction: row;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding-bottom: $content-padding;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 0 0.75rem;
     .v-select {
         @include border-radius;
-        background: $blue;
-        min-width: 240px;
+        background: rgba(41, 51, 69, 0.92);
+        width: 22em;
+        min-width: 0;
+        max-width: 22em;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
     .material-icons {
         color: $white;
@@ -27,6 +31,11 @@
     .vs__selected {
         color: $blue-light;
         background: $blue-medium;
+    }
+    .vs__selected-options {
+        flex-wrap: nowrap;
+        min-width: 0;
+        overflow-x: auto;
     }
     .vs__dropdown-menu {
         color: $blue-light;

@@ -41,8 +41,9 @@ nav {
   padding: 0.55rem 0.9rem;
   flex: 1 auto;
   color: $white;
-  background: $black-normal;
-  border-bottom: 1px solid rgba(99, 115, 138, 0.35);
+  background: rgba(32, 38, 51, 0.96);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  backdrop-filter: blur(18px);
   max-height: $nav-height;
   width: 100%;
   box-sizing: border-box;
@@ -130,24 +131,38 @@ nav {
 .intro-content {
   text-align: center;
   color: $white;
-  padding: clamp(2rem, 6vh, 4rem) 1.5rem 2rem;
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 3vw, 2.5rem) 1.5rem;
   flex: 1 auto;
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr 6fr;
-  .intro-title {
-    font-size: $title-size;
-    font-weight: $title-weight;
+  grid-template-rows: auto minmax(0, 1fr);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(53, 198, 162, 0.08), transparent 24rem),
+    $black-darkest;
+  .intro-info {
+    position: relative;
+  }
+  .intro-eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: $accent-light;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0.25em 0;
+  }
+  .intro-title {
+    font-size: clamp(2rem, 4vh, 3.25rem);
+    font-weight: $title-weight;
+    letter-spacing: -0.04em;
+    margin: 0;
   }
   .intro-subheading {
-    font-size: $sub-heading-size;
-    font-weight: $sub-heading-weight;
-    letter-spacing: $letter-spacing;
-    margin-top: 0.5em;
-    margin-bottom: 1.5em;
+    font-size: clamp(0.9rem, 1.8vh, 1.05rem);
+    font-weight: 500;
+    color: $very-off-white;
+    margin: 0.35rem 0 0;
   }
   .intro-text {
     font-size: $text-size;
@@ -155,16 +170,15 @@ nav {
     color: $very-off-white;
   }
   .popular-streams {
-    max-width: 80em;
+    max-width: 76rem;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 0 auto;
+    padding-top: clamp(0.75rem, 2vh, 1.25rem);
     .popular-streams-list {
       width: 100%;
-      .popular-streams-item-container {
-        max-width: 25em;
-      }
     }
   }
 }
@@ -189,6 +203,23 @@ nav {
     .intro-subheading {
       font-size: 1.1em
     }
+  }
+}
+
+@media only screen and (max-width: 1100px) {
+  .intro-content .popular-streams .popular-streams-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .intro-content .popular-streams .popular-streams-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .language-selection {
+    justify-content: flex-start;
   }
 }
 
@@ -230,5 +261,9 @@ nav {
         margin: 0;
       }
     }
+  }
+
+  .intro-content .popular-streams .popular-streams-list {
+    grid-template-columns: 1fr;
   }
 }

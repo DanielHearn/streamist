@@ -5,7 +5,7 @@
             :options="unusedLanguages"
             :multiple="true"
             autocomplete="on"
-            placeholder="All Languages"
+            placeholder="Language"
             v-on:input="changeLanguages"
             :components="{Deselect}"
         />
