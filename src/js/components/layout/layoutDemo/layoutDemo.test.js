@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
 import LayoutDemo from './LayoutDemo.vue'
 import { streams, options } from './../../../mockData'
+import { config } from './../../../config'
 
 let wrapper
 beforeEach(() => {
@@ -54,6 +55,13 @@ describe('LayoutDemo', () => {
     wrapper.setProps({ layout: { id: 'test', name: 'Test' } })
 
     expect(wrapper.vm.layoutClass).toBe('layout-demo--layout-test')
+  })
+
+  test('includes additional layout choices', () => {
+    const layoutIds = config.availableLayouts.map(layout => layout.id)
+    expect(layoutIds).toEqual(
+      expect.arrayContaining(['spotlight', 'split', 'stacked'])
+    )
   })
 
   test('layout', () => {

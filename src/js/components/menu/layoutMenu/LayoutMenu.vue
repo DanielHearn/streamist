@@ -5,20 +5,7 @@
     v-on:close-menu-item="$emit('close-menu')"
   >
     <div class="menu-item-row" slot="content">
-      <div class="layouts-demo-container">
-        <item-list>
-          <layout-demo
-            v-for="layout in $options.config.availableLayouts"
-            :key="layout.slug"
-            :class="{'active': currentLayout.id === layout.id}"
-            :small-interface="smallInterface"
-            :layout="layout"
-            :streams="streams"
-            v-on:change-layout="changeLayout"
-          />
-        </item-list>
-      </div>
-      <div class="menu-item-row" style="margin-top: 1em;">
+          <div class="menu-item-row" style="margin-top: 1em;">
         <p class="text-heading">Chat Location</p>
         <div class="radio-container">
           <div class="radio-option">
@@ -48,6 +35,19 @@
             </label>
           </div>
         </div>
+      </div>
+      <div class="layouts-demo-container">
+        <item-list>
+          <layout-demo
+            v-for="layout in $options.config.availableLayouts"
+            :key="layout.id"
+            :class="{'active': currentLayout.id === layout.id}"
+            :small-interface="smallInterface"
+            :layout="layout"
+            :streams="streams"
+            v-on:change-layout="changeLayout"
+          />
+        </item-list>
       </div>
     </div>
   </menu-item>

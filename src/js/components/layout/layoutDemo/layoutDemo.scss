@@ -108,3 +108,70 @@
   flex-direction: column;
   flex-wrap: nowrap;
 }
+
+.layout-demo--layout-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+
+  .layout-demo-stream {
+    width: 100%;
+  }
+
+  .layout-demo-stream:first-child {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  &.streams--1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &.streams--1 .layout-demo-stream:first-child {
+    grid-column: 1;
+  }
+}
+
+.layout-demo--layout-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+
+  .layout-demo-stream {
+    width: 100%;
+  }
+
+  &.streams--1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &.streams--3 .layout-demo-stream:first-child {
+    grid-column: 1 / 3;
+  }
+}
+
+.layout-demo--layout-stacked {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+
+  .layout-demo-stream {
+    width: 100%;
+  }
+
+  .layout-demo-stream:first-child {
+    width: 100%;
+    grid-column: 1 / 3;
+  }
+
+  &.streams--1,
+  &.streams--2 {
+    grid-template-columns: minmax(0, 1fr);
+
+    .layout-demo-stream {
+      width: 100%;
+      grid-column: 1;
+    }
+  }
+}

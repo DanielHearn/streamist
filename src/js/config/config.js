@@ -4,7 +4,10 @@ export const config = {
   availableLayouts: [
     { id: 'grid', name: 'Grid' },
     { id: 'columns', name: 'Columns' },
-    { id: 'rows', name: 'Rows' }
+    { id: 'rows', name: 'Rows' },
+    { id: 'spotlight', name: 'Spotlight' },
+    { id: 'split', name: 'Split' },
+    { id: 'stacked', name: 'Stacked' }
   ]
 }
 
