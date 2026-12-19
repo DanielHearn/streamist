@@ -225,6 +225,28 @@ nav {
 
 @media only screen and (max-width: $tablet-width) {
   #streamist {
+    font-size: 85%;
+    .nav-center .input-error {
+      font-size: 0.6375rem;
+    }
+    .title {
+      font-size: 0.9775rem;
+    }
+    .intro-content {
+      .intro-eyebrow {
+        font-size: 0.612rem;
+      }
+      .intro-title {
+        font-size: clamp(1.7rem, 3.4vh, 2.7625rem);
+      }
+      .intro-subheading {
+        font-size: clamp(0.765rem, 1.53vh, 0.8925rem);
+      }
+    }
+    .stream-favorites .input-error,
+    .stream-list .input-error {
+      font-size: 0.68rem;
+    }
     .nav {
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: 0.35rem;
@@ -265,5 +287,16 @@ nav {
 
   .intro-content .popular-streams .popular-streams-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media only screen and (max-width: calc($tablet-width/1.5)) {
+  #streamist .intro-content {
+    .intro-title {
+      font-size: 1.4em;
+    }
+    .intro-subheading {
+      font-size: 1.1em;
+    }
   }
 }
