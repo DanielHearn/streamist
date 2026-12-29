@@ -1,5 +1,7 @@
+@import "./../../../../scss/variables";
+
 .menu-item-row {
   .details-summary:not(:first-child) {
-    margin: 0.5em 0;
+    margin: $menu-gap 0;
   }
 }

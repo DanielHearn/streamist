@@ -5,7 +5,7 @@
     v-on:close-menu-item="$emit('close-menu')"
   >
     <div class="menu-item-row" slot="content">
-          <div class="menu-item-row" style="margin-top: 1em;">
+          <div class="menu-item-row menu-item-row--spaced">
         <p class="text-heading">Chat Location</p>
         <div class="radio-container">
           <div class="radio-option">

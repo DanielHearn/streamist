@@ -20,7 +20,7 @@
       </div>
     </template>
     <template slot="content">
-      <div style="margin: 0.25em; margin-top: 0.5em;" v-if="emptyPresetName">
+      <div class="menu-item-notice" v-if="emptyPresetName">
         <p class="text-warning">Enter a name for this preset.</p>
       </div>
       <div class="input-container space-between">
@@ -46,7 +46,7 @@
           title="Delete Preset"
         />
       </div>
-      <div style="margin: 0.25em; margin-top: 0.5em;" v-if="!orderedStreams.length">
+      <div class="menu-item-notice" v-if="!orderedStreams.length">
         <p class="text-warning">No streams in preset, edit preset to add streams.</p>
       </div>
       <div v-if="editMode" class="preset-listing-edit">

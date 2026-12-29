@@ -1,29 +1,117 @@
 @import "./../../../scss/variables";
 @import "./../../../scss/mixins";
 
+$details-border: rgba(148, 163, 184, 0.14);
+$details-border-hover: rgba(148, 163, 184, 0.3);
+$details-hover: rgba(99, 115, 138, 0.16);
+$details-chevron-size: 0.45em;
+
+// Collapsible section: a card with a tappable header row and a content panel.
+// Open state is read from the native [open] attribute, with .active kept in sync by the component.
 .details-summary {
-  color: $white;
-  list-style: none;
+  color: $near-white;
+  background: $black-normal;
+  border: 1px solid $details-border;
+  border-radius: $content-border-radius;
+  overflow: hidden;
+  @include transition(border-color $transition-time ease-in-out, box-shadow $transition-time ease-in-out);
+
+  &:hover {
+    border-color: $details-border-hover;
+  }
+
   .details-summary__header {
-    display: list-item;
-    padding: 0.75em 0.25em 0.75em 0.5em;
-    background: $black-normal;
+    // Overrides the sub-heading margin and the accent button fill used by some callers.
+    &.text-sub-heading,
+    &.button--accent {
+      margin: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 600;
+    }
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc($content-padding/2);
+    min-height: 2.75rem;
+    padding: 0.7em calc($content-padding/2) 0.7em $content-padding*0.75;
     cursor: pointer;
     user-select: none;
-    border-radius: 3px;
-  }
-  .details-summary__content {
-    padding: .75em 0.5em;
-    background: $black-normal;
-    border-radius: 0 0 3px 3px;
-  }
-  &.active {
-    
-    .details-summary__header {
-    border-radius: 3px 3px 0 0;
-      &.button--accent {
-        background: $accent-dark;
+    list-style: none;
+    @include transition(background $transition-time ease-in-out, color $transition-time ease-in-out);
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: $details-chevron-size;
+      height: $details-chevron-size;
+      margin-right: 0.2em;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      opacity: 0.7;
+      transform: rotate(45deg);
+      @include transition(transform $transition-time ease-in-out, opacity $transition-time ease-in-out);
+    }
+    &:hover {
+      background: $details-hover;
+      &::after {
+        opacity: 1;
       }
+    }
+    &:focus-visible {
+      outline: 2px solid $accent-light;
+      outline-offset: -2px;
+    }
+  }
+
+  .details-summary__content {
+    padding: 0 calc($content-padding/2) calc($content-padding/2) $content-padding*0.75;
+    color: $very-off-white;
+    font-size: 0.95em;
+    line-height: 1.5;
+    p {
+      margin: 0.5em 0;
+    }
+  }
+
+  // Open state: accent title, rotated chevron and a left accent rule.
+  &.active,
+  &[open] {
+    border-color: rgba(53, 198, 162, 0.35);
+    .details-summary__header {
+      color: $accent-light;
+      &::after {
+        opacity: 1;
+        transform: rotate(-135deg) translate(0.1em, 0.1em);
+      }
+    }
+    .details-summary__content {
+      animation: details-reveal $transition-time * 2 ease-out;
+    }
+  }
+}
+
+@keyframes details-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-summary {
+    &.active .details-summary__content,
+    &[open] .details-summary__content {
+      animation: none;
+    }
+    .details-summary__header::after {
+      transition: none;
     }
   }
 }
