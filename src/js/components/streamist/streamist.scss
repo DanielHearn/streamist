@@ -158,6 +158,10 @@ nav {
     position: static;
     box-shadow: none;
   }
+  // Clears the nav toggle button, which sits over the top of the menu bar tabs.
+  #main > .menu.visible .menu-bar-content {
+    padding-top: 1em;
+  }
   .menu.active {
     flex: 1 auto;
     .menu-content {
