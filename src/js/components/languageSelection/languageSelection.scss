@@ -11,10 +11,24 @@
     .v-select {
         @include border-radius;
         background: rgba(41, 51, 69, 0.92);
-        width: 22em;
+        width: 100%;
         min-width: 0;
-        max-width: 22em;
+        max-width: 34em;
         border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    // Flags shown beside each language, in the dropdown and in the selected chips.
+    .language-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+        min-width: 0;
+        .fi {
+            flex: 0 0 auto;
+            width: 1.4em;
+            height: 1em;
+            border-radius: 2px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
     }
     .material-icons {
         color: $white;
@@ -32,10 +46,17 @@
         color: $blue-light;
         background: $blue-medium;
     }
+    // Selected languages wrap onto extra lines instead of scrolling sideways.
     .vs__selected-options {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
+        gap: 0.25em;
         min-width: 0;
-        overflow-x: auto;
+        padding: 0.25em;
+    }
+    .vs__selected {
+        margin: 0;
+        padding: 0.15em 0.4em 0.15em 0.5em;
+        white-space: nowrap;
     }
     .vs__dropdown-menu {
         color: $blue-light;

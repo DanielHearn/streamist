@@ -3,6 +3,7 @@ export default [
   { "value": "bg", "label": "Български" },
   { "value": "ca", "label": "Català" },
   { "value": "cs", "label": "Čeština" },
+  { "value": "da", "label": "Dansk" },
   { "value": "de", "label": "Deutsch" },
   { "value": "el", "label": "Ελληνικά" },
   { "value": "en", "label": "English" },

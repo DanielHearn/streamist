@@ -4,6 +4,8 @@ import 'vue-select/dist/vue-select.css'
 import { h } from 'vue'
 import { mapState } from 'vuex';
 import Icons from './../../icons'
+import 'flag-icons/css/flag-icons.min.css'
+import languageFlags from './languageFlags'
 
 const Deselect = {
     render: () => h('i', {class: 'material-icons'}, Icons.close),
@@ -26,6 +28,10 @@ export default {
         vSelectComponents: () => ({ Deselect }),
     },
     methods: {
+        flagClass: function (value) {
+            const code = languageFlags[value]
+            return code ? `fi-${code}` : ''
+        },
         changeLanguages: function (languages) {
             const options = this.$store.state.options
             options.popularStreamLanguages = languages
