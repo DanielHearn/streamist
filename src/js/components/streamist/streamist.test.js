@@ -15,7 +15,9 @@ describe('StreamistApp initialization', () => {
         calls.push('loadStoredData')
         return storedData
       },
-      getURLStreamParam: () => calls.push('getURLStreamParam')
+      loadURLSettings: () => calls.push('loadURLSettings'),
+      getURLStreamParam: () => calls.push('getURLStreamParam'),
+      startURLSync: () => calls.push('startURLSync')
     })
 
     expect(calls).toEqual(['loadAPI', 'checkScreenSize', 'loadStoredData'])
@@ -27,7 +29,9 @@ describe('StreamistApp initialization', () => {
       'loadAPI',
       'checkScreenSize',
       'loadStoredData',
-      'getURLStreamParam'
+      'loadURLSettings',
+      'getURLStreamParam',
+      'startURLSync'
     ])
   })
 })

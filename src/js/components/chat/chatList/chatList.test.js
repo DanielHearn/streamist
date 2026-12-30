@@ -204,3 +204,70 @@ describe('ChatList', () => {
     ])
   })
 })
+
+describe('ChatList initialChannels', () => {
+  const names = wrapper => wrapper.vm.chats.map(chat => chat.streamName)
+
+  test('opens chats for the given channels in order', () => {
+    const wrapper = mount(ChatList, {
+      props: {
+        streams: streams,
+        chatsVisible: true,
+        initialChannels: ['twitchpresents', 'twitch']
+      }
+    })
+
+    expect(names(wrapper)).toEqual(['twitchpresents', 'twitch'])
+  })
+
+  test('matches channel names regardless of case', () => {
+    const wrapper = mount(ChatList, {
+      props: {
+        streams: streams,
+        chatsVisible: true,
+        initialChannels: ['TwitchPresents']
+      }
+    })
+
+    expect(names(wrapper)).toEqual(['twitchpresents'])
+  })
+
+  test('ignores unknown and repeated channels', () => {
+    const wrapper = mount(ChatList, {
+      props: {
+        streams: streams,
+        chatsVisible: true,
+        initialChannels: ['nope', 'twitch', 'twitch']
+      }
+    })
+
+    expect(names(wrapper)).toEqual(['twitch'])
+  })
+
+  test('falls back to the first stream when no channel matches', () => {
+    const wrapper = mount(ChatList, {
+      props: {
+        streams: streams,
+        chatsVisible: true,
+        initialChannels: ['nope']
+      }
+    })
+
+    expect(names(wrapper)).toEqual(['twitch'])
+  })
+
+  test('reports the open chats', async () => {
+    const wrapper = mount(ChatList, {
+      props: {
+        streams: streams,
+        chatsVisible: true,
+        initialChannels: ['twitchpresents']
+      }
+    })
+
+    await wrapper.vm.$nextTick()
+
+    const events = wrapper.emitted('channels-change')
+    expect(events[events.length - 1][0]).toEqual(['twitchpresents'])
+  })
+})

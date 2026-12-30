@@ -127,6 +127,8 @@
           v-if="twitchStreams.length"
           :streams="twitchStreams"
           :chats-visible="$store.state.options.chatVisible"
+          :initial-channels="chatChannels"
+          v-on:channels-change="chatChannels = $event"
         ></chats>
       </div>
     </div>

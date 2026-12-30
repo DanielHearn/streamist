@@ -1,4 +1,4 @@
-import { insertURLStreamParams, parseStreamInput } from './utilities'
+import { buildShareQuery, parseShareSettings, parseStreamInput } from './utilities'
 
 describe('parseStreamInput', () => {
   test.each([
@@ -82,7 +82,7 @@ describe('parseStreamInput', () => {
 })
 
 test('shares YouTube streams alongside legacy Twitch channel links', async () => {
-  insertURLStreamParams([
+  const query = buildShareQuery([
     { streamName: 'dQw4w9WgXcQ', provider: 'youtube' },
     {
       streamName: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
@@ -92,9 +92,43 @@ test('shares YouTube streams alongside legacy Twitch channel links', async () =>
     { streamName: 'lirik' }
   ])
 
-  expect(new URLSearchParams(window.location.search).get('stream')).toBe(
+  expect(new URLSearchParams(query).get('stream')).toBe(
     'youtube:dQw4w9WgXcQ,youtube-channel:UC_x5XG1OV2P6uZZ5FSM9Ttw,lirik'
   )
+})
 
-  window.history.replaceState({}, '', window.location.pathname)
+describe('shared link settings', () => {
+  const streams = [{ streamName: 'lirik' }, { streamName: 'shroud' }]
+
+  test('round trips the settings', () => {
+    const query = buildShareQuery(streams, {
+      layout: 'rows',
+      chat: 'left',
+      chats: ['shroud', 'lirik'],
+      hideInterface: true
+    })
+
+    expect(parseShareSettings(query)).toEqual({
+      layout: { id: 'rows', name: 'Rows' },
+      chat: 'left',
+      chats: ['shroud', 'lirik'],
+      hideInterface: true
+    })
+  })
+
+  test('leaves out open chats when chat is hidden', () => {
+    const query = buildShareQuery(streams, { chat: 'off', chats: ['lirik'] })
+
+    expect(parseShareSettings(query)).toEqual({ chat: 'off' })
+  })
+
+  test('has no query without streams', () => {
+    expect(buildShareQuery([], { layout: 'rows' })).toBe('')
+  })
+
+  test('ignores unrecognised values', () => {
+    expect(
+      parseShareSettings('?layout=nope&chat=top&chats=a%20b,&nav=yes')
+    ).toEqual({})
+  })
 })

@@ -57,7 +57,10 @@ import {
   shuffleArray,
   generateID,
   createStreamObject,
-  parseStreamInput
+  parseStreamInput,
+  buildShareQuery,
+  parseShareSettings,
+  updateURL
 } from '../../utilities/utilities'
 import { getTopStreams, getGameInfo, getAccessToken } from '../../twitch/twitch'
 import {
@@ -145,7 +148,9 @@ export default {
       appHover: false,
       appHoverTracker: 0,
       menuItemActive: false,
-      streamInputError: ''
+      streamInputError: '',
+      // Twitch channels with an open chat, kept here so they can be shared
+      chatChannels: []
     }
   },
   computed: {
@@ -157,12 +162,33 @@ export default {
         stream => !stream.provider || stream.provider === 'twitch'
       )
     },
+    shareQuery () {
+      const options = this.$store.state.options
+      const hasChat = this.twitchStreams.length > 0
+      let chat
+      if (hasChat) {
+        chat = options.chatVisible ? options.chatLocation : 'off'
+      }
+      return buildShareQuery(this.$store.state.streams, {
+        layout: options.currentLayout.id,
+        chat,
+        chats: hasChat ? this.chatChannels : [],
+        hideInterface: !options.navVisible
+      })
+    },
     // True only while an option panel is actually visible on screen.
     optionPanelOpen () {
       return this.menuItemActive && this.$store.state.options.menuVisible && this.$store.state.options.navVisible
     }
   },
   watch: {
+    // The chat list is removed with the last Twitch stream, so forget its chats too
+    // rather than reopening them the next time a Twitch stream is added
+    'twitchStreams.length': function (newLength) {
+      if (newLength === 0) {
+        this.chatChannels = []
+      }
+    },
     streamsLength: function (oldLength, newLength) {
       if (newLength === 0 && this.$store.state.popularStreams.length === 0) {
         this.getHomePageContent()
@@ -275,6 +301,16 @@ export default {
         return true
       }
       return false
+    },
+
+    loadURLSettings: function () {
+      const settings = parseShareSettings(window.location.search)
+      this.chatChannels = settings.chats || []
+      this.$store.commit('applySharedSettings', settings)
+    },
+    // Only started once the link has been read, so that it isn't overwritten first
+    startURLSync: function () {
+      this.$watch('shareQuery', updateURL, { immediate: true })
     },
 
     loadStoredData: async function () {
@@ -518,6 +554,9 @@ export default {
 
     // Get streams from url querystring
     await this.loadStoredData()
+    // Settings are read before the streams are added
+    this.loadURLSettings()
     this.getURLStreamParam()
+    this.startURLSync()
   }
 }

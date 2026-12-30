@@ -187,32 +187,79 @@ export const parseStreamInput = function (input, provider) {
   return { streamName: channelName, provider: 'twitch' }
 }
 
-export const insertURLStreamParams = function (streams) {
-  if (window) {
-    const channelString = streams
-      .filter(stream => stream)
-      .map(stream => {
-        if (stream.provider === 'youtube') {
-          return stream.streamType === 'channel'
-            ? `youtube-channel:${stream.streamName}`
-            : `youtube:${stream.streamName}`
-        }
-        if (stream.provider === 'kick') {
-          return `kick:${stream.streamName}`
-        }
-        return String(stream.streamName)
-      })
-      .join(',')
-    const newurl = `${window.location.protocol}//${window.location.host}${
-      window.location.pathname
-    }`
-    if (channelString) {
-      const queryUrl = `${newurl}?stream=${encodeURIComponent(channelString)}`
-      window.history.pushState({ path: queryUrl }, '', queryUrl)
-    } else {
-      window.history.pushState({ path: newurl }, '', newurl)
-    }
+// Builds the query string for a shareable link. Settings are only included when
+// there are streams to apply them to, so an empty page keeps a clean address.
+export const buildShareQuery = function (streams, settings = {}) {
+  const channelString = streams
+    .filter(stream => stream)
+    .map(stream => {
+      if (stream.provider === 'youtube') {
+        return stream.streamType === 'channel'
+          ? `youtube-channel:${stream.streamName}`
+          : `youtube:${stream.streamName}`
+      }
+      if (stream.provider === 'kick') {
+        return `kick:${stream.streamName}`
+      }
+      return String(stream.streamName)
+    })
+    .join(',')
+  if (!channelString) {
+    return ''
   }
+
+  const params = new URLSearchParams({ stream: channelString })
+  const { layout, chat, chats, hideInterface } = settings
+  if (layout) {
+    params.set('layout', layout)
+  }
+  if (chat) {
+    params.set('chat', chat)
+  }
+  if (chat !== 'off' && chats && chats.length) {
+    params.set('chats', chats.join(','))
+  }
+  if (hideInterface) {
+    params.set('nav', 'hidden')
+  }
+  return `?${params.toString()}`
+}
+
+// Reads the settings from a shared link. Missing or unrecognised values are left
+// out so that the viewer's own preferences still apply.
+export const parseShareSettings = function (search) {
+  const params = new URLSearchParams(search)
+  const settings = {}
+
+  const layout = config.availableLayouts.find(
+    ({ id }) => id === params.get('layout')
+  )
+  if (layout) {
+    settings.layout = { ...layout }
+  }
+
+  const chat = params.get('chat')
+  if (['left', 'right', 'off'].includes(chat)) {
+    settings.chat = chat
+  }
+
+  const chats = (params.get('chats') || '')
+    .split(',')
+    .filter(name => /^[A-Za-z0-9_]+$/.test(name))
+  if (chats.length) {
+    settings.chats = chats
+  }
+
+  if (params.get('nav') === 'hidden') {
+    settings.hideInterface = true
+  }
+  return settings
+}
+
+// Replaces rather than pushes, so changing settings doesn't fill the back history
+export const updateURL = function (query) {
+  const url = `${window.location.protocol}//${window.location.host}${window.location.pathname}${query}`
+  window.history.replaceState({ path: url }, '', url)
 }
 
 export const copyToClipboard = function (str) {

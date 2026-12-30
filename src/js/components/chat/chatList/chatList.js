@@ -17,8 +17,15 @@ export default {
       default: true,
       type: Boolean,
       required: false
+    },
+    // Channels to open chats for when first shown, e.g. from a shared link
+    initialChannels: {
+      default: () => [],
+      type: Array,
+      required: false
     }
   },
+  emits: ['channels-change'],
   data: function () {
     return {
       chats: []
@@ -43,6 +50,12 @@ export default {
     }
   },
   watch: {
+    chats: {
+      deep: true,
+      handler: function () {
+        this.$emit('channels-change', this.chats.map(chat => chat.streamName))
+      }
+    },
     streams: {
       // deep: streams are added to the store's array in place
       deep: true,
@@ -86,6 +99,14 @@ export default {
     }
   },
   mounted: function () {
+    // Only open chats for channels that are among the streams
+    const channels = [...new Set(this.initialChannels)]
+    this.chats = channels
+      .map(channel => this.filteredStreams.find(
+        stream => stream.streamName.toLowerCase() === channel.toLowerCase()
+      ))
+      .filter(Boolean)
+      .map((stream, index) => ({ streamName: stream.streamName, index }))
     this.addInitialChat()
   }
 }

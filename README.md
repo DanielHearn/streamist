@@ -19,7 +19,7 @@ Streamist is a single-page web app for watching several live streams at once. Ad
 - **Favorites** for channels you watch often.
 - **Presets** that save a group of channels for one-click access.
 - **Recent history** of the streams you have opened, with relative timestamps.
-- **Shareable links.** Open a set of channels directly with a URL, for example `?stream=channel1,channel2`.
+- **Shareable links.** The address bar keeps your streams, layout and chat setup, so copying the link shares your view.
 - **Popular streams** to discover what is live right now.
 - **Fullscreen**, copy-link and a compact interface for smaller screens.
 - **Accessible.** Labelled controls, alert messages for input errors and an accessibility pass across the interface.
@@ -42,6 +42,17 @@ To open a set of channels straight from a link, list them in the `stream` parame
 ```
 https://www.danielhearn.co.uk/streamist/?stream=channel1,channel2
 ```
+
+These optional parameters set up the view. Any that are left out use the viewer's saved preferences.
+
+| Parameter | Values |
+| --- | --- |
+| `layout` | `grid`, `columns`, `rows`, `spotlight`, `split` or `stacked` |
+| `chat` | `left`, `right` or `off` |
+| `chats` | Twitch channels to open chats for, separated by commas |
+| `nav` | `hidden` to hide the interface (press Escape to show it) |
+
+Opening a link applies its settings to that visit only. Once the viewer changes any setting, the whole view is saved as their preferences, including the settings that came from the link.
 
 ## Tech stack
 

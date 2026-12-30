@@ -359,3 +359,60 @@ test('remove preset from presets', async () => {
   removePresetFromPresets(state, preset)
   expect(state.streamPresets).toEqual([])
 })
+
+describe('applySharedSettings', () => {
+  test('applies the layout, chat location and chat visibility', () => {
+    const state = cloneDeep(defaultData)
+
+    mutations.applySharedSettings(state, {
+      layout: { id: 'rows', name: 'Rows' },
+      chat: 'left'
+    })
+
+    expect(state.options.currentLayout).toEqual({ id: 'rows', name: 'Rows' })
+    expect(state.options.chatVisible).toBe(true)
+    expect(state.options.chatLocation).toBe('left')
+  })
+
+  test('hides the chat without changing its location', () => {
+    const state = cloneDeep(defaultData)
+    const location = state.options.chatLocation
+
+    mutations.applySharedSettings(state, { chat: 'off' })
+
+    expect(state.options.chatVisible).toBe(false)
+    expect(state.options.chatLocation).toBe(location)
+  })
+
+  test('hides the menu on small screens when the chat is shown', () => {
+    const state = cloneDeep(defaultData)
+    state.smallInterface = true
+    state.options.menuVisible = true
+
+    mutations.applySharedSettings(state, { chat: 'right' })
+
+    expect(state.options.menuVisible).toBe(false)
+  })
+
+  test('hides the interface when asked', () => {
+    const state = cloneDeep(defaultData)
+
+    mutations.applySharedSettings(state, { hideInterface: true })
+
+    expect(state.options.navVisible).toBe(false)
+  })
+
+  test('does not write the stored preferences', () => {
+    const state = cloneDeep(defaultData)
+    const setItem = jest.spyOn(Storage.prototype, 'setItem')
+
+    mutations.applySharedSettings(state, {
+      layout: { id: 'rows', name: 'Rows' },
+      chat: 'off',
+      hideInterface: true
+    })
+
+    expect(setItem).not.toHaveBeenCalled()
+    setItem.mockRestore()
+  })
+})

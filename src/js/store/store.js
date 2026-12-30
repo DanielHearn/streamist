@@ -5,7 +5,7 @@ import {
   setStoredFavorites,
   setStoredHistory
 } from './../storage'
-import { insertURLStreamParams, generateID, createStreamObject } from './../utilities'
+import { generateID, createStreamObject } from './../utilities'
 
 const getStreamProvider = stream => stream.provider || 'twitch'
 
@@ -40,15 +40,12 @@ export const mutations = {
     const stream = Object.assign({}, streamObj)
     stream.embedPlayerID = `embed-player-${stream.streamName}-${stream.id}`
     state.streams.push(stream)
-    insertURLStreamParams(state.streams)
   },
   removeStream (state, streamObj) {
     state.streams = state.streams.filter(stream => stream.id !== streamObj.id)
-    insertURLStreamParams(state.streams)
   },
   setStreams (state, streams) {
     state.streams = streams
-    insertURLStreamParams(state.streams)
   },
 
   setOptions (state, options) {
@@ -57,6 +54,29 @@ export const mutations = {
     }
     state.options = options
     setStoredOptions(options)
+  },
+
+  // Applies the settings from a shared link to the current view only. Nothing is
+  // saved here, but any later setOptions call saves the whole options object, so
+  // the link's settings become the viewer's preferences once they change something.
+  applySharedSettings (state, { layout, chat, hideInterface }) {
+    const options = state.options
+    if (layout) {
+      options.currentLayout = layout
+    }
+    if (chat) {
+      options.chatVisible = chat !== 'off'
+      if (chat !== 'off') {
+        options.chatLocation = chat
+        // Small screens can't show the menu and chat at the same time
+        if (state.smallInterface) {
+          options.menuVisible = false
+        }
+      }
+    }
+    if (hideInterface) {
+      options.navVisible = false
+    }
   },
 
   addStreamToHistory: function (state, streamObj) {
