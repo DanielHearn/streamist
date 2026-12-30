@@ -19,11 +19,6 @@
           :disabled="noStreams"
           :buttonClasses="'button--secondary'"
         >Save Streams as Preset</standard-button>
-        <!--<standard-button
-          @click.native="clearPresets"
-          :disabled="presetsDisabled"
-          :buttonClasses="'button--secondary'"
-        >Clear Presets</standard-button>-->
       </div>
     </template>
 

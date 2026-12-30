@@ -15,13 +15,6 @@
         ></input-form>
         <p v-if="inputError" class="input-error" role="alert">{{ inputError }}</p>
       </div>
-      <!--<div class="menu-item-row">
-        <standard-button
-          @click.native="clearFavorites"
-          :disabled="!favoritesAvailable"
-          :buttonClasses="'button--secondary'"
-        >Clear Favorites</standard-button>
-      </div>-->
     </template>
     <template slot="content">
       <div class="stream-favorites" v-if="streamFavorites">

@@ -44,9 +44,6 @@ export default {
     }
   },
   methods: {
-    clearFavorites: function () {
-      this.$store.commit('setFavorites', [])
-    },
     loadFavorite: function (stream) {
       this.$store.commit(
         'addStream',
