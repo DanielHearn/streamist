@@ -56,11 +56,14 @@ export default {
       return this.stream.provider || 'twitch'
     },
     streamLabel: function () {
-      const providerLabel =
-        this.streamProvider === 'youtube' ? 'YouTube Live' : 'Twitch'
+      const providerLabels = { youtube: 'YouTube Live', kick: 'Kick' }
+      const providerLabel = providerLabels[this.streamProvider] || 'Twitch'
       return `${providerLabel}: ${this.stream.streamName}`
     },
     streamUrl: function () {
+      if (this.streamProvider === 'kick') {
+        return `https://kick.com/${this.stream.streamName}`
+      }
       if (this.streamProvider === 'youtube') {
         return this.stream.streamType === 'channel'
           ? `https://www.youtube.com/channel/${this.stream.streamName}/live`
@@ -77,6 +80,18 @@ export default {
       }
       return `https://www.youtube.com/embed/${this.stream.streamName}?autoplay=0&mute=${mute}`
     },
+    kickEmbedUrl: function () {
+      // Kick's embed is a plain iframe with no JS API, so muting is set via the URL.
+      const muted = this.isFirstStream ? 'false' : 'true'
+      return `https://player.kick.com/${encodeURIComponent(
+        this.stream.streamName
+      )}?autoplay=false&muted=${muted}`
+    },
+    iframeEmbedUrl: function () {
+      return this.streamProvider === 'kick'
+        ? this.kickEmbedUrl
+        : this.youtubeEmbedUrl
+    },
     favorited: function () {
       return !!this.favorites.filter(favorite => {
         return (
@@ -92,7 +107,7 @@ export default {
       this.$store.commit('removeStream', this.stream)
     },
     refresh: function () {
-      if (this.streamProvider === 'youtube') {
+      if (this.streamProvider !== 'twitch') {
         this.playerRefreshKey += 1
         return
       }
@@ -103,7 +118,7 @@ export default {
       this.displayStream()
     },
     displayStream: function () {
-      if (this.streamProvider === 'youtube') {
+      if (this.streamProvider !== 'twitch') {
         this.displayControls = true
         return
       }

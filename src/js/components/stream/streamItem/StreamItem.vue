@@ -44,10 +44,10 @@
     </div>
     <div class="stream-main">
       <div class="stream-overlay" :class="{active: hover}"></div>
-      <div v-if="streamProvider === 'youtube'" class="stream-player">
+      <div v-if="streamProvider !== 'twitch'" class="stream-player">
         <iframe
-          :key="youtubeEmbedUrl + playerRefreshKey"
-          :src="youtubeEmbedUrl"
+          :key="iframeEmbedUrl + playerRefreshKey"
+          :src="iframeEmbedUrl"
           :title="streamLabel"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen

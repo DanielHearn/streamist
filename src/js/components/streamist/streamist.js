@@ -199,7 +199,7 @@ export default {
       )
       if (!parsedStream) {
         this.streamInputError =
-          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+          'Enter a Twitch or Kick channel or URL, or a YouTube channel ID, video ID, or live video URL.'
         return
       }
       this.streamInputError = ''
@@ -246,6 +246,13 @@ export default {
               if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
                 this.addStreamObject(
                   createStreamObject(videoId, generateID(), 'youtube', 'video')
+                )
+              }
+            } else if (newChannel.startsWith('kick:')) {
+              const kickChannel = newChannel.slice('kick:'.length)
+              if (/^[A-Za-z0-9_-]{1,64}$/.test(kickChannel)) {
+                this.addStreamObject(
+                  createStreamObject(kickChannel, generateID(), 'kick')
                 )
               }
             } else {

@@ -24,12 +24,14 @@ export default {
   },
   computed: {
     providerLabel: function () {
-      return this.provider === 'youtube' ? 'YouTube' : 'Twitch'
+      if (this.provider === 'youtube') return 'YouTube'
+      if (this.provider === 'kick') return 'Kick'
+      return 'Twitch'
     },
     placeholder: function () {
-      return this.provider === 'youtube'
-        ? 'YouTube channel ID or live video URL / ID'
-        : 'Twitch channel or URL'
+      if (this.provider === 'youtube') return 'YouTube channel ID or live video URL / ID'
+      if (this.provider === 'kick') return 'Kick channel or URL'
+      return 'Twitch channel or URL'
     }
   },
   methods: {

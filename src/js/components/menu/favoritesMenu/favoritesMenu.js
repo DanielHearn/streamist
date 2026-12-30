@@ -62,7 +62,7 @@ export default {
       const parsedStream = parseStreamInput(streamName)
       if (!parsedStream) {
         this.inputError =
-          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+          'Enter a Twitch or Kick channel or URL, or a YouTube channel ID, video ID, or live video URL.'
         return
       }
       this.inputError = ''
