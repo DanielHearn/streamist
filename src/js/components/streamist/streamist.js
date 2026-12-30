@@ -45,6 +45,8 @@ const PopularStreamsMenu = lazyPanel(() => import('./../menu/popularStreamsMenu/
 const StreamMenu = lazyPanel(() => import('./../menu/streamMenu/StreamMenu.vue'))
 const Chats = lazyPanel(() => import('./../chat/chatList/ChatList.vue'))
 
+import ToastContainer from './../toastContainer/ToastContainer.vue'
+import { showToast } from './../../notifications/notifications'
 import { copyToClipboard } from './../../utilities'
 
 import Icons from '../../icons/icons'
@@ -96,7 +98,8 @@ export default {
     ItemList,
     ListItem,
     HeartbeatLoading,
-    PopularStreams
+    PopularStreams,
+    ToastContainer
   },
   icons: Icons,
   menuItems: [
@@ -499,7 +502,12 @@ export default {
       }
     },
     copyUrl: function () {
-      copyToClipboard(window.location.href)
+      const copied = copyToClipboard(window.location.href)
+      if (copied) {
+        showToast('Page link copied to clipboard')
+      } else {
+        showToast('Could not copy the page link', 'error')
+      }
     },
     loadAPI: async function () {
       this.$store.commit('setPopularStreamsStatus', 'loading')

@@ -1,0 +1,67 @@
+@import "./../../../scss/variables";
+
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: $content-padding;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+  width: min(90vw, 26em);
+}
+
+.toast-list {
+  display: flex;
+  flex-direction: column;
+  gap: $menu-gap;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: $menu-gap;
+  padding: calc($content-padding / 2) $content-padding;
+  border-radius: $content-border-radius;
+  border-left: 4px solid $accent-light;
+  background: $black-normal;
+  color: $white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: $text-size;
+  font-weight: $text-weight;
+  letter-spacing: $letter-spacing;
+}
+
+.toast--error {
+  border-left-color: $red;
+}
+
+.toast-message {
+  flex: 1;
+}
+
+.toast-dismiss {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: $very-off-white;
+  font-size: 1.25em;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25em;
+  &:hover,
+  &:focus-visible {
+    color: $white;
+  }
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity $transition-time ease, transform $transition-time ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(0.5em);
+}

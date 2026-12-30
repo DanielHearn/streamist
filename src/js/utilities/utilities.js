@@ -274,13 +274,20 @@ export const copyToClipboard = function (str) {
       ? document.getSelection().getRangeAt(0) // Store selection if found
       : false // Mark as false to know no selection existed before
   el.select() // Select the <textarea> content
-  document.execCommand('copy') // Copy - only works as a result of a user action (e.g. click events)
+  let copied = false
+  try {
+    // Copy - only works as a result of a user action (e.g. click events)
+    copied = document.execCommand('copy') === true
+  } catch {
+    copied = false
+  }
   document.body.removeChild(el) // Remove the <textarea> element
   if (selected) {
     // If a selection existed before copying
     document.getSelection().removeAllRanges() // Unselect everything on the HTML document
     document.getSelection().addRange(selected) // Restore the original selection
   }
+  return copied // true if the copy succeeded
 }
 
 export const toggleFullscreen = function () {

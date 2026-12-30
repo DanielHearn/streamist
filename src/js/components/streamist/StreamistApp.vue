@@ -40,6 +40,7 @@
         />
       </div>
     </nav>
+    <toast-container />
     <icon-button
       :iconName="$store.state.options.navVisible ? $options.icons.upArrow : $options.icons.downArrow"
       :class="{'fade': !appHover && $store.state.streams.length, 'nav-visible': $store.state.options.navVisible}"
