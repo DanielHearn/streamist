@@ -1,7 +1,13 @@
 <template>
-  <div class="stream" :class="[{active: hover}, 'stream--' + stream.embedPlayerID]">
+  <div
+    class="stream"
+    :class="[{active: hover}, 'stream--' + stream.embedPlayerID]"
+    @mouseenter="pointerEnter"
+    @mousemove="checkMovement"
+    @mouseleave="pointerLeave"
+  >
     <div v-if="displayControls && !smallInterface">
-      <control-bar :class="{active: componentHover || hover}">
+      <control-bar :class="{active: hover || (pointerInside && componentHover)}">
         <span
           v-if="numStreams > 1"
           class="material-icons handle text--white"

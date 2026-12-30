@@ -45,8 +45,10 @@ export default {
       player: {},
       displayControls: false,
       playerRefreshKey: 0,
-      componentHover: false,
-      componentHoverTracker: 0
+      // True while the pointer is over this stream (including over its player iframe).
+      pointerInside: false,
+      // True for a few seconds after the pointer last moved over this stream.
+      componentHover: false
     }
   },
   computed: {
@@ -107,12 +109,6 @@ export default {
       }
       try {
         this.displayControls = true
-        const playerElement = document.querySelector(
-          `.stream--${this.stream.embedPlayerID}`
-        )
-        if (playerElement) {
-          playerElement.addEventListener('mousemove', this.checkMovement, false)
-        }
 
         const options = {
           channel: this.stream.streamName,
@@ -136,16 +132,23 @@ export default {
         console.error('Twitch API script is not loaded')
       }
     },
+    // Any movement over the stream (the outer element receives events the iframe does not)
+    // counts as recent movement for 3 seconds.
     checkMovement: function () {
       this.componentHover = true
-      this.componentHoverTracker += 1
-
-      setTimeout(() => {
-        this.componentHoverTracker -= 1
-        if (this.componentHoverTracker === 0) {
-          this.componentHover = false
-        }
+      clearTimeout(this.movementTimer)
+      this.movementTimer = setTimeout(() => {
+        this.componentHover = false
       }, 3000)
+    },
+    pointerEnter: function () {
+      this.pointerInside = true
+      this.checkMovement()
+    },
+    pointerLeave: function () {
+      this.pointerInside = false
+      this.componentHover = false
+      clearTimeout(this.movementTimer)
     },
     favoriteChannel: function () {
       if (this.favorited) {
@@ -157,5 +160,8 @@ export default {
   },
   mounted: function () {
     this.displayStream()
+  },
+  beforeDestroy: function () {
+    clearTimeout(this.movementTimer)
   }
 }
