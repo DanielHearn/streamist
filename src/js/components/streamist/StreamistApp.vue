@@ -100,6 +100,7 @@
       <div
         v-if="optionPanelOpen"
         class="menu-scrim"
+        aria-hidden="true"
         title="Close menu"
         @click="closeOpenMenu"
       ></div>

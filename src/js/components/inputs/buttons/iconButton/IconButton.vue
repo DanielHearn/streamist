@@ -7,7 +7,7 @@
     :class="warningClass"
     class="button--icon"
   >
-    <i class="material-icons" :class="iconClasses">{{iconName}}</i>
+    <i class="material-icons" :class="iconClasses" aria-hidden="true">{{iconName}}</i>
     <slot></slot>
   </standard-button>
 </template>

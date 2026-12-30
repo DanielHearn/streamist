@@ -122,6 +122,18 @@ $popular-card-radius: $content-border-radius;
     }
   }
 
+  // Error and empty states replace the grid, so they keep the normal text colour.
+  .popular-streams-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc($content-padding/2);
+    margin: calc($content-padding/2) 0;
+    padding: calc($content-padding/2) 0;
+    color: $very-off-white;
+    line-height: 1.5;
+  }
+
   &.popular-streams--placeholder {
     user-select: none;
     color: transparent;
@@ -136,6 +148,12 @@ $popular-card-radius: $content-border-radius;
       height: auto;
       aspect-ratio: 16 / 9;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popular-streams .popular-streams-item-container:hover {
+    transform: none;
   }
 }
 

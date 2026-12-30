@@ -24,6 +24,18 @@
   background: $black-darkest;
 }
 
+// Loading and error messages shown inside a panel or chat while it loads.
+.menu-status {
+  padding: $content-padding;
+  color: $very-off-white;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.menu-status--error {
+  color: $near-white;
+}
+
 // Side menu layout (desktop):
 // - The tab column stays in the page flow, so the streams sit beside it.
 // - The open panel floats over the streams, so the streams keep their width.

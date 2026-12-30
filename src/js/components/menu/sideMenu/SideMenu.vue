@@ -1,6 +1,6 @@
 <template>
-  <div class="menu" :class="{active: currentMenu.length}">
-    <div class="menu-bar">
+  <div class="menu" :class="{active: currentMenu.length}" @keydown.esc="closeMenu">
+    <div class="menu-bar" role="navigation" aria-label="Main menu">
       <div class="menu-bar-content">
         <icon-button
           v-for="menuitem in menuItems"
@@ -10,6 +10,8 @@
           :buttonClasses="'button--dark button--menu'"
           :iconClasses="'menu-icon'"
           :iconName="menuitem.iconName"
+          :title="menuitem.itemName"
+          :aria-expanded="currentMenu === menuitem.itemName ? 'true' : 'false'"
         >
           <p class="button--menu__text">{{menuitem.itemName}}</p>
         </icon-button>
