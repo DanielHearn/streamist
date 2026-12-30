@@ -123,6 +123,10 @@ export default {
       return this.$store.state.streams.filter(
         stream => !stream.provider || stream.provider === 'twitch'
       )
+    },
+    // True only while an option panel is actually visible on screen.
+    optionPanelOpen () {
+      return this.menuItemActive && this.$store.state.options.menuVisible && this.$store.state.options.navVisible
     }
   },
   watch: {
@@ -386,6 +390,11 @@ export default {
     },
     checkMenu: function (currentMenu) {
       this.menuItemActive = currentMenu.length > 0
+    },
+    closeOpenMenu: function () {
+      if (this.$refs.sideMenu) {
+        this.$refs.sideMenu.closeMenu()
+      }
     },
     copyUrl: function () {
       copyToClipboard(window.location.href)

@@ -48,8 +48,9 @@
       :title="$store.state.options.navVisible ? 'Hide Interface' : 'Show Interface'"
       @click.native="toggleNav"
     />
-    <div id="main">
+    <div id="main" :class="{'menu-open': optionPanelOpen}">
       <side-menu
+        ref="sideMenu"
         :class="{'hidden': !$store.state.options.navVisible, 'visible': $store.state.options.menuVisible}"
         :menuItems="$options.menuItems"
         v-on:current-menu="checkMenu"
@@ -96,6 +97,12 @@
           <settings-menu v-if="currentMenu === 'Settings'" v-on:close-menu="closeMenu"></settings-menu>
         </template>
       </side-menu>
+      <div
+        v-if="optionPanelOpen"
+        class="menu-scrim"
+        title="Close menu"
+        @click="closeOpenMenu"
+      ></div>
       <div
         class="stream-chat-container"
         :class="[`chat--${$store.state.options.chatLocation}`, {'hidden': $store.state.smallInterface && $store.state.options.menuVisible && menuItemActive}]"
