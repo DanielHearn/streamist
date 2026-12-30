@@ -66,7 +66,9 @@ $popular-card-radius: $content-border-radius;
   }
 
   .popular-streams-item {
-    flex: 0 0 auto;
+    // Grow to fill the card when its grid row is taller (e.g. a neighbour wraps its game name),
+    // so the hover background covers the whole info area.
+    flex: 1 1 auto;
     margin-bottom: 0;
     display: flex;
     flex-direction: column;
