@@ -1,9 +1,12 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import ItemList from './ItemList.vue'
 
-storiesOf('List', module)
-  .add('Normal', () => ({
+export default {
+  title: 'List'
+}
+
+export const Normal = () => ({
     components: { ItemList },
     template: `
     <item-list>
@@ -12,8 +15,9 @@ storiesOf('List', module)
       <li>Item 3</li>
       <li>Item 4</li>
     </item-list>`
-  }))
-  .add('Row Layout', () => ({
+  })
+
+export const RowLayout = () => ({
     components: { ItemList },
     template: `
     <item-list :layout="'row'">
@@ -22,8 +26,9 @@ storiesOf('List', module)
       <li>Item 3</li>
       <li>Item 4</li>
     </item-list>`
-  }))
-  .add('Grid Layout', () => ({
+  })
+
+export const GridLayout = () => ({
     components: { ItemList },
     template: `
     <item-list :layout="'grid'">
@@ -32,4 +37,5 @@ storiesOf('List', module)
       <li>Item 3</li>
       <li>Item 4</li>
     </item-list>`
-  }))
+  })
+

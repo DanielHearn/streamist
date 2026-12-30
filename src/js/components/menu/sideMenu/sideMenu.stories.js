@@ -1,9 +1,13 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import sideMenu from './SideMenu.vue'
 import Icons from './../../../icons'
 
-storiesOf('Side Menu', module).add('Normal', () => ({
+export default {
+  title: 'Side Menu'
+}
+
+export const Normal = () => ({
   components: { sideMenu },
   data () {
     return {
@@ -27,7 +31,7 @@ storiesOf('Side Menu', module).add('Normal', () => ({
   <side-menu
     :menuItems="menuItems"
   >
-    <template slot-scope="{ currentMenu, closeMenu }">
+    <template v-slot="{ currentMenu, closeMenu }">
       <div style="color: white;">
         <p v-if="currentMenu === 'Layouts'">Layouts</p>
         <p v-if="currentMenu === 'Favorites'">Favorites</p>
@@ -35,4 +39,5 @@ storiesOf('Side Menu', module).add('Normal', () => ({
       </div>
     </template>
   </side-menu>`
-}))
+})
+

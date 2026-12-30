@@ -24,36 +24,34 @@
   align-items: center;
   border-radius: unset;
   justify-content: flex-start;
-  box-shadow: 0.4em 0 0 0 $black-normal inset;
+  box-shadow: $menu-tab-indicator 0 0 0 $black-normal inset;
   outline: none;
-  padding: 0.9em 0.7em;
+  padding: $menu-tab-padding;
   width: 100%;
+  min-height: 0;
   .menu-icon {
     @include transition(margin $transition-time ease-in-out);
-    margin-right: 0.5em;
+    margin-right: $menu-gap;
   }
   .button--menu__text {
     margin: 0;
   }
+  // Hover and active share one indicator bar; the active rule comes last so it wins while hovered.
   &:hover {
-    box-shadow: 0.4em 0 0 0 $accent-dark inset;
+    box-shadow: $menu-tab-indicator 0 0 0 $accent-dark inset;
     background: $black-dark;
-    &.active {
-      box-shadow: 0.4em 0 0 0 $accent-light inset;
-      background: $black-darkest;
-    }
   }
   &.active {
-    box-shadow: 0.4em 0 0 0 $accent-light inset;
+    box-shadow: $menu-tab-indicator 0 0 0 $accent-light inset;
     background: $black-darkest;
   }
 }
 
 @media only screen and (max-width: $tablet-width) {
   .button--menu {
-    padding: 0.75em 0.4em;
+    padding: $menu-tab-padding-small;
     .menu-icon {
-      margin: 0 0.4em;
+      margin: 0 $menu-tab-indicator;
     }
     .button--menu__text {
       display: none;

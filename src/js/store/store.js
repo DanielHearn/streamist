@@ -151,6 +151,10 @@ export const mutations = {
   setPopularStreams (state, streams) {
     state.popularStreams = streams
   },
+  // 'idle' | 'loading' | 'ready' | 'empty' | 'error'
+  setPopularStreamsStatus (state, status) {
+    state.popularStreamsStatus = status
+  },
   setTopStreamsRetrieved (state, value) {
     state.topStreamsRetrieved = value
   }
@@ -167,6 +171,7 @@ export const storeConfig = {
     topStreamsRetrieved: false,
     twitchGameInfo: [],
     popularStreams: [],
+    popularStreamsStatus: 'idle',
     smallInterface: false,
     options: {
       chatVisible: true,

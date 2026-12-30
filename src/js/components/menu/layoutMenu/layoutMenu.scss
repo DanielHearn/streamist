@@ -1,0 +1,33 @@
+@import "./../../../../scss/variables";
+@import "./../../../../scss/mixins";
+
+// Two-option toggle used for the chat location setting.
+.segmented {
+  display: flex;
+  gap: 0.25em;
+  padding: 0.25em;
+  margin-top: calc($content-padding/2);
+  background: $black-darkest;
+  border: 1px solid $blue-medium;
+  border-radius: $content-border-radius;
+  .segmented__option {
+    flex: 1 1 0;
+    min-height: 2.25rem;
+    margin: 0;
+    padding: 0.4em 0.8em;
+    background: transparent;
+    color: $very-off-white;
+    border: 0;
+    border-radius: calc($content-border-radius - 2px);
+    font-weight: $sub-heading-weight;
+    @include transition(background $transition-time ease-in-out, color $transition-time ease-in-out);
+    &:hover {
+      background: rgba(99, 115, 138, 0.22);
+      color: $near-white;
+    }
+    &.active {
+      background: $accent-dark;
+      color: $black-darkest;
+    }
+  }
+}

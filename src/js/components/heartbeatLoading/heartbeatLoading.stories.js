@@ -1,29 +1,36 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import HeartbeatLoading from './HeartbeatLoading.vue'
 
-storiesOf('Heartbeat Loading', module)
-  .add('Normal', () => ({
+export default {
+  title: 'Heartbeat Loading'
+}
+
+export const Normal = () => ({
     components: { HeartbeatLoading },
     template: `
     <heartbeat-loading/>`
-  }))
-  .add('Custom Color', () => ({
+  })
+
+export const CustomColor = () => ({
     components: { HeartbeatLoading },
     template: `
     <heartbeat-loading :color="'red'"/>`
-  }))
-  .add('Hidden', () => ({
+  })
+
+export const Hidden = () => ({
     components: { HeartbeatLoading },
     template: `
     <div style="background: #21af89; display: flex; justify-content: center;">
      <heartbeat-loading :active="false"/>
     </div>`
-  }))
-  .add('In Container', () => ({
+  })
+
+export const InContainer = () => ({
     components: { HeartbeatLoading },
     template: `
     <div style="background: #21af89; display: flex; justify-content: center;">
      <heartbeat-loading/>
     </div>`
-  }))
+  })
+

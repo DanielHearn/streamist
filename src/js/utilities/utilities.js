@@ -80,8 +80,14 @@ export const parseStreamInput = function (input, provider) {
       value
     )
   const isYouTubeChannelId = /^UC[A-Za-z0-9_-]{22}$/.test(value)
+  const isKickUrl = /^(https?:\/\/)?(?:www\.)?kick\.com(\/|$)/i.test(value)
   const selectedProvider =
-    provider || (isYouTubeUrl || isYouTubeChannelId ? 'youtube' : 'twitch')
+    provider ||
+    (isYouTubeUrl || isYouTubeChannelId
+      ? 'youtube'
+      : isKickUrl
+        ? 'kick'
+        : 'twitch')
 
   if (selectedProvider === 'youtube') {
     let channelId
@@ -91,7 +97,7 @@ export const parseStreamInput = function (input, provider) {
       let url
       try {
         url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
-      } catch (error) {
+      } catch {
         return null
       }
 
@@ -138,6 +144,26 @@ export const parseStreamInput = function (input, provider) {
     return null
   }
 
+  if (selectedProvider === 'kick') {
+    let kickChannel = value
+    if (isKickUrl) {
+      let url
+      try {
+        url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
+      } catch {
+        return null
+      }
+      if (!['kick.com', 'www.kick.com'].includes(url.hostname.toLowerCase())) {
+        return null
+      }
+      kickChannel = url.pathname.split('/').filter(Boolean)[0]
+    }
+    if (!kickChannel || !/^[A-Za-z0-9_-]{1,64}$/.test(kickChannel)) {
+      return null
+    }
+    return { streamName: kickChannel, provider: 'kick' }
+  }
+
   if (selectedProvider !== 'twitch') {
     return null
   }
@@ -147,7 +173,7 @@ export const parseStreamInput = function (input, provider) {
     let url
     try {
       url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
-    } catch (error) {
+    } catch {
       return null
     }
     if (!['twitch.tv', 'www.twitch.tv', 'm.twitch.tv'].includes(url.hostname.toLowerCase())) {
@@ -165,13 +191,17 @@ export const insertURLStreamParams = function (streams) {
   if (window) {
     const channelString = streams
       .filter(stream => stream)
-      .map(stream =>
-        stream.provider === 'youtube'
-          ? stream.streamType === 'channel'
+      .map(stream => {
+        if (stream.provider === 'youtube') {
+          return stream.streamType === 'channel'
             ? `youtube-channel:${stream.streamName}`
             : `youtube:${stream.streamName}`
-          : String(stream.streamName)
-      )
+        }
+        if (stream.provider === 'kick') {
+          return `kick:${stream.streamName}`
+        }
+        return String(stream.streamName)
+      })
       .join(',')
     const newurl = `${window.location.protocol}//${window.location.host}${
       window.location.pathname

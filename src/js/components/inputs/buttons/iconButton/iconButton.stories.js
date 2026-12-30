@@ -1,21 +1,27 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import IconButton from './IconButton.vue'
 import Icons from './../../../../icons'
 
-storiesOf('Icon Button', module)
-  .add('Normal', () => ({
+export default {
+  title: 'Icon Button'
+}
+
+export const Normal = () => ({
     components: { IconButton },
     template: `
       <icon-button :iconName="'${Icons.edit}'"/>`
-  }))
-  .add('Default icon', () => ({
+  })
+
+export const DefaultIcon = () => ({
     components: { IconButton },
     template: `
       <icon-button/>`
-  }))
-  .add('Disabled', () => ({
+  })
+
+export const Disabled = () => ({
     components: { IconButton },
     template: `
       <icon-button :disabled="true"/>`
-  }))
+  })
+

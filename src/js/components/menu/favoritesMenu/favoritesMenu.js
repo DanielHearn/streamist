@@ -30,7 +30,7 @@ export default {
   },
   props: {
     streamFavorites: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     }
@@ -44,9 +44,6 @@ export default {
     }
   },
   methods: {
-    clearFavorites: function () {
-      this.$store.commit('setFavorites', [])
-    },
     loadFavorite: function (stream) {
       this.$store.commit(
         'addStream',
@@ -62,7 +59,7 @@ export default {
       const parsedStream = parseStreamInput(streamName)
       if (!parsedStream) {
         this.inputError =
-          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+          'Enter a Twitch or Kick channel or URL, or a YouTube channel ID, video ID, or live video URL.'
         return
       }
       this.inputError = ''

@@ -30,7 +30,7 @@ export default {
     favorites: {
       type: Array,
       required: true,
-      default: []
+      default: () => []
     },
     smallInterface: {
       type: Boolean,
@@ -45,8 +45,10 @@ export default {
       player: {},
       displayControls: false,
       playerRefreshKey: 0,
-      componentHover: false,
-      componentHoverTracker: 0
+      // True while the pointer is over this stream (including over its player iframe).
+      pointerInside: false,
+      // True for a few seconds after the pointer last moved over this stream.
+      componentHover: false
     }
   },
   computed: {
@@ -54,11 +56,14 @@ export default {
       return this.stream.provider || 'twitch'
     },
     streamLabel: function () {
-      const providerLabel =
-        this.streamProvider === 'youtube' ? 'YouTube Live' : 'Twitch'
+      const providerLabels = { youtube: 'YouTube Live', kick: 'Kick' }
+      const providerLabel = providerLabels[this.streamProvider] || 'Twitch'
       return `${providerLabel}: ${this.stream.streamName}`
     },
     streamUrl: function () {
+      if (this.streamProvider === 'kick') {
+        return `https://kick.com/${this.stream.streamName}`
+      }
       if (this.streamProvider === 'youtube') {
         return this.stream.streamType === 'channel'
           ? `https://www.youtube.com/channel/${this.stream.streamName}/live`
@@ -75,6 +80,18 @@ export default {
       }
       return `https://www.youtube.com/embed/${this.stream.streamName}?autoplay=0&mute=${mute}`
     },
+    kickEmbedUrl: function () {
+      // Kick's embed is a plain iframe with no JS API, so muting is set via the URL.
+      const muted = this.isFirstStream ? 'false' : 'true'
+      return `https://player.kick.com/${encodeURIComponent(
+        this.stream.streamName
+      )}?autoplay=false&muted=${muted}`
+    },
+    iframeEmbedUrl: function () {
+      return this.streamProvider === 'kick'
+        ? this.kickEmbedUrl
+        : this.youtubeEmbedUrl
+    },
     favorited: function () {
       return !!this.favorites.filter(favorite => {
         return (
@@ -90,7 +107,7 @@ export default {
       this.$store.commit('removeStream', this.stream)
     },
     refresh: function () {
-      if (this.streamProvider === 'youtube') {
+      if (this.streamProvider !== 'twitch') {
         this.playerRefreshKey += 1
         return
       }
@@ -101,18 +118,12 @@ export default {
       this.displayStream()
     },
     displayStream: function () {
-      if (this.streamProvider === 'youtube') {
+      if (this.streamProvider !== 'twitch') {
         this.displayControls = true
         return
       }
       try {
         this.displayControls = true
-        const playerElement = document.querySelector(
-          `.stream--${this.stream.embedPlayerID}`
-        )
-        if (playerElement) {
-          playerElement.addEventListener('mousemove', this.checkMovement, false)
-        }
 
         const options = {
           channel: this.stream.streamName,
@@ -132,20 +143,27 @@ export default {
             player.setMuted(false)
           }
         })
-      } catch (error) {
+      } catch {
         console.error('Twitch API script is not loaded')
       }
     },
+    // Any movement over the stream (the outer element receives events the iframe does not)
+    // counts as recent movement for 3 seconds.
     checkMovement: function () {
       this.componentHover = true
-      this.componentHoverTracker += 1
-
-      setTimeout(() => {
-        this.componentHoverTracker -= 1
-        if (this.componentHoverTracker === 0) {
-          this.componentHover = false
-        }
+      clearTimeout(this.movementTimer)
+      this.movementTimer = setTimeout(() => {
+        this.componentHover = false
       }, 3000)
+    },
+    pointerEnter: function () {
+      this.pointerInside = true
+      this.checkMovement()
+    },
+    pointerLeave: function () {
+      this.pointerInside = false
+      this.componentHover = false
+      clearTimeout(this.movementTimer)
     },
     favoriteChannel: function () {
       if (this.favorited) {
@@ -157,5 +175,8 @@ export default {
   },
   mounted: function () {
     this.displayStream()
+  },
+  beforeUnmount: function () {
+    clearTimeout(this.movementTimer)
   }
 }

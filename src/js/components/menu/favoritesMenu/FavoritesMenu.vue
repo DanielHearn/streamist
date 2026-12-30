@@ -4,7 +4,7 @@
     :closeTitle="'Close Favorites'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <template slot="actions">
+    <template #actions>
       <div class="menu-item-row">
         <input-form
           placeholder="Twitch channel or YouTube channel ID / live URL"
@@ -15,21 +15,14 @@
         ></input-form>
         <p v-if="inputError" class="input-error" role="alert">{{ inputError }}</p>
       </div>
-      <!--<div class="menu-item-row">
-        <standard-button
-          @click.native="clearFavorites"
-          :disabled="!favoritesAvailable"
-          :buttonClasses="'button--secondary'"
-        >Clear Favorites</standard-button>
-      </div>-->
     </template>
-    <template slot="content">
+    <template #content>
       <div class="stream-favorites" v-if="streamFavorites">
         <div class="menu-item-row">
           <p class="text" v-if="!favoritesAvailable">No channels in your favorites.</p>
           <item-list>
             <list-item v-for="favorite in orderedFavorites" :key="favorite.id">
-              <template slot="header">
+              <template #header>
                 <div class="column">
                   <p>
                     <provider-logo :provider="favorite.provider" />
@@ -41,13 +34,13 @@
                     :iconName="$options.icons.favorite"
                     :buttonClasses="'button--secondary'"
                     title="Remove channel from favorites"
-                    @click.native="unfavoriteChannel(favorite)"
+                    @click="unfavoriteChannel(favorite)"
                   />
                   <icon-button
                     :iconName="$options.icons.play"
                     :buttonClasses="'button--accent'"
                     title="Watch favorite"
-                    @click.native="loadFavorite(favorite)"
+                    @click="loadFavorite(favorite)"
                   />
                 </div>
               </template>

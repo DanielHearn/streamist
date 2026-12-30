@@ -1,10 +1,10 @@
 <template>
-  <div class="menu-item">
+  <div class="menu-item" role="region" :aria-label="title">
     <div class="menu-item-header">
-      <p class="text-heading">{{title}}</p>
+      <h2 class="text-heading">{{title}}</h2>
       <icon-button
         class="button--secondary"
-        @click.native="$emit('close-menu-item')"
+        @click="$emit('close-menu-item')"
         :title="closeTitle"
         :iconName="$options.icons.close"
       ></icon-button>

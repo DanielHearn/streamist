@@ -2,19 +2,19 @@ import { mount } from '@vue/test-utils'
 import ListItem from './ListItem.vue'
 
 describe('ListItem', () => {
-  test('handleActive', () => {
+  test('handleActive', async () => {
     const wrapper = mount(ListItem, {
-      propsData: {
+      props: {
         handleActive: false
       }
     })
     expect(wrapper.find('.handle').exists()).toBe(false)
 
-    wrapper.setProps({ handleActive: true })
+    await wrapper.setProps({ handleActive: true })
     expect(wrapper.find('.handle').exists()).toBe(true)
   })
 
-  test('Slots', () => {
+  test('Slots', async () => {
     const headerContent = '<p>Header</p>'
     const mainContent = '<p>Content</p>'
     const wrapper = mount(ListItem, {
@@ -30,7 +30,7 @@ describe('ListItem', () => {
     expect(content.html()).toContain(mainContent)
   })
 
-  test('Hidden content slot', () => {
+  test('Hidden content slot', async () => {
     const headerContent = '<p>Header</p>'
     const wrapper = mount(ListItem, {
       slots: {

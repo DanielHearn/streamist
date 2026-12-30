@@ -1,4 +1,4 @@
-import { mount, createLocalVue } from '@vue/test-utils'
+import { mount } from '@vue/test-utils'
 import Vuex from 'vuex'
 import StreamMenu from './StreamMenu.vue'
 import { storeConfig } from '../../../store/store'
@@ -7,46 +7,44 @@ import { cloneDeep } from 'lodash'
 
 let wrapper
 let store
-const localVue = createLocalVue()
-localVue.use(Vuex)
 
 beforeEach(() => {
   store = new Vuex.Store(cloneDeep(storeConfig))
   wrapper = mount(StreamMenu, {
-    propsData: {
+    props: {
       streams: cloneDeep(streams),
       favorites: cloneDeep(favorites),
       smallInterface: false
     },
-    store,
-    localVue
+    global: { plugins: [store] }
   })
   store.commit('setStreams', cloneDeep(streams))
   store.commit('setFavorites', cloneDeep(favorites))
 })
 
 afterEach(() => {
-  wrapper.destroy()
+  wrapper.unmount()
 })
 
 describe('StreamMenu', () => {
-  test('streams', () => {
+  test('streams', async () => {
     expect(wrapper.findAll('.list-item').length).toBe(streams.length)
 
-    wrapper.setProps({ streams: [] })
+    await wrapper.setProps({ streams: [] })
 
     expect(wrapper.findAll('.list-item').length).toBe(0)
   })
 
-  test('favorited', () => {
-    expect(wrapper.vm.favorited[favorites[0].streamName]).toBe(true)
+  test('favorited', async () => {
+    const favorite = favorites[0]
+    expect(wrapper.vm.favorited[`${favorite.provider || 'twitch'}:${favorite.streamName}`]).toBe(true)
 
-    wrapper.setProps({ favorites: [] })
+    await wrapper.setProps({ favorites: [] })
 
     expect(wrapper.vm.favorited[favorites[0].streamName]).toBe(undefined)
   })
 
-  test('addStream', () => {
+  test('addStream', async () => {
     store.commit('setStreams', [])
     expect(store.state.streams.length).toBe(0)
 
@@ -55,7 +53,7 @@ describe('StreamMenu', () => {
     expect(store.state.streams[0].streamName).toBe('twitch')
   })
 
-  test('add YouTube live URL', () => {
+  test('add YouTube live URL', async () => {
     store.commit('setStreams', [])
 
     wrapper.vm.addStream({
@@ -69,7 +67,7 @@ describe('StreamMenu', () => {
     expect(wrapper.vm.inputError).toBe('')
   })
 
-  test('adds a YouTube channel ID', () => {
+  test('adds a YouTube channel ID', async () => {
     store.commit('setStreams', [])
 
     wrapper.vm.addStream({
@@ -84,7 +82,7 @@ describe('StreamMenu', () => {
     })
   })
 
-  test('rejects a YouTube search URL', () => {
+  test('rejects a YouTube search URL', async () => {
     store.commit('setStreams', [])
 
     wrapper.vm.addStream({
@@ -96,16 +94,16 @@ describe('StreamMenu', () => {
     expect(wrapper.vm.inputError).toBeTruthy()
   })
 
-  test('removeStream', () => {
+  test('removeStream', async () => {
     expect(store.state.streams.length).toBe(streams.length)
     wrapper.vm.removeStream(streams[0])
 
     expect(store.state.streams.length).toBe(streams.length - 1)
   })
 
-  test('favoriteStream', () => {
+  test('favoriteStream', async () => {
     store.commit('setFavorites', [])
-    wrapper.setProps({ favorites: [] })
+    await wrapper.setProps({ favorites: [] })
 
     expect(store.state.streamFavorites.length).toBe(0)
 
@@ -113,9 +111,9 @@ describe('StreamMenu', () => {
     expect(store.state.streamFavorites.length).toBe(1)
   })
 
-  test('unfavoriteStream', () => {
+  test('unfavoriteStream', async () => {
     store.commit('setFavorites', [streams[0]])
-    wrapper.setProps({ favorites: [streams[0]] })
+    await wrapper.setProps({ favorites: [streams[0]] })
 
     expect(store.state.streamFavorites.length).toBe(1)
 

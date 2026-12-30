@@ -1,6 +1,6 @@
 <template>
   <list-item class="stream-history-item">
-    <template slot="header">
+    <template #header>
       <div class="column">
         <p>
           <provider-logo :provider="history.provider" />
@@ -12,11 +12,13 @@
           :iconName="$options.icons.play"
           :buttonClasses="'button--accent'"
           title="Watch stream"
-          @click.native="loadSelectedHistory"
+          @click="loadSelectedHistory"
         />
       </div>
     </template>
-    <p slot="content" class="sub-text">Watched: {{ timeAdded }}</p>
+    <template #content>
+      <p class="sub-text">Watched: {{ timeAdded }}</p>
+    </template>
   </list-item>
 </template>
 

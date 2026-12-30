@@ -2,21 +2,21 @@ import { mount } from '@vue/test-utils'
 import ItemList from './ItemList.vue'
 
 describe('List', () => {
-  test('Default layout', () => {
+  test('Default layout', async () => {
     const wrapper = mount(ItemList)
     expect(wrapper.attributes('class')).toContain('list--layout-column')
   })
 
-  test('layoutClass', () => {
+  test('layoutClass', async () => {
     const wrapper = mount(ItemList, {
-      propsData: {
+      props: {
         layout: 'row'
       }
     })
     expect(wrapper.attributes('class')).toContain('list--layout-row')
   })
 
-  test('Slots', () => {
+  test('Slots', async () => {
     const content = '<p>Content</p>'
     const wrapper = mount(ItemList, {
       slots: {

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import StandardButton from './StandardButton.vue'
 
 describe('StandardButton', () => {
-  test('Slots', () => {
+  test('Slots', async () => {
     const content = '<p>Main Content</p>'
     const wrapper = mount(StandardButton, {
       slots: {
@@ -13,20 +13,20 @@ describe('StandardButton', () => {
     expect(wrapper.html()).toContain(content)
   })
 
-  test('disabled', () => {
+  test('disabled', async () => {
     const wrapper = mount(StandardButton)
 
     expect(wrapper.attributes('disabled')).toBe(undefined)
-    wrapper.setProps({ disabled: true })
+    await wrapper.setProps({ disabled: true })
 
-    expect(wrapper.attributes('disabled')).toBe('disabled')
+    expect(wrapper.attributes('disabled')).toBe('')
   })
 
-  test('buttonClasses', () => {
+  test('buttonClasses', async () => {
     const wrapper = mount(StandardButton)
 
     expect(wrapper.attributes('class')).toBe('button--accent')
-    wrapper.setProps({ buttonClasses: 'button--different' })
+    await wrapper.setProps({ buttonClasses: 'button--different' })
 
     expect(wrapper.attributes('class')).toBe('button--different')
   })

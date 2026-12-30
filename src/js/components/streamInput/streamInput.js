@@ -3,6 +3,8 @@ import ProviderLogo from './../providerLogo/ProviderLogo.vue'
 
 export default {
   name: 'stream-input',
+  // Declared so a parent's @submit listener only receives the emitted value, not the DOM submit event.
+  emits: ['submit'],
   components: {
     InputForm,
     ProviderLogo
@@ -24,12 +26,14 @@ export default {
   },
   computed: {
     providerLabel: function () {
-      return this.provider === 'youtube' ? 'YouTube' : 'Twitch'
+      if (this.provider === 'youtube') return 'YouTube'
+      if (this.provider === 'kick') return 'Kick'
+      return 'Twitch'
     },
     placeholder: function () {
-      return this.provider === 'youtube'
-        ? 'YouTube channel ID or live video URL / ID'
-        : 'Twitch channel or URL'
+      if (this.provider === 'youtube') return 'YouTube channel ID or live video URL / ID'
+      if (this.provider === 'kick') return 'Kick channel or URL'
+      return 'Twitch channel or URL'
     }
   },
   methods: {

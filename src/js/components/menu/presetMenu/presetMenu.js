@@ -72,9 +72,6 @@ export default {
       const newPreset = this.createPresetObject(presetName, [])
       const newPresets = [newPreset].concat(this.streamPresets)
       this.$store.commit('setPresets', newPresets)
-    },
-    clearPresets: function () {
-      this.$store.commit('setPresets', [])
     }
   }
 }

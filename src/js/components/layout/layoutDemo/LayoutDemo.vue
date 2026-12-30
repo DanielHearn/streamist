@@ -1,14 +1,21 @@
 <template>
-  <list-item @click.native="$emit('change-layout', layout)">
-    <template slot="header">
-      <div class="column">
+  <list-item
+    class="layout-option"
+    :class="{'layout-option--active': active}"
+    role="button"
+    tabindex="0"
+    :aria-pressed="active ? 'true' : 'false'"
+    :aria-label="`${layout.name} layout${active ? ' (current)' : ''}`"
+    @click="$emit('change-layout', layout)"
+    @keydown="onKeydown"
+  >
+    <template #header>
+      <div class="layout-option-header">
         <p>{{ layout.name }}</p>
-      </div>
-      <div class="column">
-        <icon-button :iconName="$options.icons.apply" title="Set Layout" />
+        <span v-if="active" class="layout-option-badge">Current</span>
       </div>
     </template>
-    <template slot="content">
+    <template #content>
       <div class="layout-demo" :class="[layoutClass, streamLengthClass]" v-if="streams.length > 2">
         <div
           class="layout-demo-stream"

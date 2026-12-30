@@ -1,5 +1,8 @@
 @import "./../../../../scss/variables";
 
+// Shared shell for every left-hand menu panel.
+// Spacing rhythm: header -> actions -> content are separated by $menu-gap on
+// each side (so 1em in total), and rows inside a section by $menu-row-gap.
 .menu-item {
   width: $menu-content-width;
   height: 100%;
@@ -16,13 +19,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: calc($content-padding/2) calc($content-padding);
+    padding: calc($content-padding/2) $content-padding;
     .text-heading {
+      margin: 0;
       text-align: center;
     }
   }
   .menu-item-actions {
-    padding: $content-padding;
+    padding: $menu-gap $content-padding $content-padding;
     display: flex;
     flex: 1 auto;
     box-sizing: border-box;
@@ -30,7 +34,7 @@
   }
   .menu-item-content {
     height: 100%;
-    padding: $content-padding;
+    padding: $menu-gap $content-padding $content-padding;
     overflow-y: auto;
     display: flex;
     flex: 1 auto;
@@ -42,8 +46,16 @@
       }
     }
   }
+  .menu-item-row + .menu-item-row {
+    margin-top: $menu-row-gap;
+  }
+  .menu-item-row--spaced {
+    margin-top: $menu-row-gap;
+  }
+  .menu-item-notice {
+    margin: $menu-gap 0 0;
+  }
   input {
-    margin: calc($content-padding/4);
     width: 100%;
     box-sizing: border-box;
   }

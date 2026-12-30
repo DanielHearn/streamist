@@ -3,7 +3,7 @@ import IconButton from './IconButton.vue'
 import Icon from './../../../../icons'
 
 describe('IconButton', () => {
-  test('Slots', () => {
+  test('Slots', async () => {
     const content = '<p>Main Content</p>'
     const wrapper = mount(IconButton, {
       slots: {
@@ -14,58 +14,58 @@ describe('IconButton', () => {
     expect(wrapper.html()).toContain(content)
   })
 
-  test('disabled', () => {
+  test('disabled', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.attributes('disabled')).toBe(undefined)
-    wrapper.setProps({ disabled: true })
+    await wrapper.setProps({ disabled: true })
 
-    expect(wrapper.attributes('disabled')).toBe('disabled')
+    expect(wrapper.attributes('disabled')).toBe('')
   })
 
-  test('buttonClasses', () => {
+  test('buttonClasses', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.attributes('class')).toContain('button--accent')
-    wrapper.setProps({ buttonClasses: 'button--different' })
+    await wrapper.setProps({ buttonClasses: 'button--different' })
 
     expect(wrapper.attributes('class')).toContain('button--different')
   })
 
-  test('iconName', () => {
+  test('iconName', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.find('i').text()).toBe('mouse')
-    wrapper.setProps({ iconName: Icon.play })
+    await wrapper.setProps({ iconName: Icon.play })
 
     expect(wrapper.find('i').text()).toBe(Icon.play)
   })
 
-  test('iconClasses', () => {
+  test('iconClasses', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.find('i').attributes('class')).toBe('material-icons')
-    wrapper.setProps({ iconClasses: 'icon-class' })
+    await wrapper.setProps({ iconClasses: 'icon-class' })
 
     expect(wrapper.find('i').attributes('class')).toBe(
       'material-icons icon-class'
     )
   })
 
-  test('hasWarningColor', () => {
+  test('hasWarningColor', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.vm.warningClass).toBe('')
-    wrapper.setProps({ hasWarningColor: true })
+    await wrapper.setProps({ hasWarningColor: true })
 
     expect(wrapper.vm.warningClass).toBe('button--warning')
   })
 
-  test('warningClass', () => {
+  test('warningClass', async () => {
     const wrapper = mount(IconButton)
 
     expect(wrapper.attributes('class')).not.toContain('button--warningt')
-    wrapper.setProps({ hasWarningColor: true })
+    await wrapper.setProps({ hasWarningColor: true })
 
     expect(wrapper.attributes('class')).toContain('button--warning')
   })

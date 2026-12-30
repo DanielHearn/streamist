@@ -7,7 +7,7 @@ describe('MenuItem', () => {
   const mainContent = '<p>Main Content</p>'
 
   const wrapper = mount(MenuItem, {
-    propsData: {
+    props: {
       title: 'Menu Title',
       closeTitle: 'Close title'
     },
@@ -20,13 +20,13 @@ describe('MenuItem', () => {
   const actions = wrapper.find('.menu-item-actions')
   const content = wrapper.find('.menu-item-content')
 
-  test('Title', () => {
+  test('Title', async () => {
     const titleText = wrapper.find('.text-heading').text()
 
     expect(titleText).toBe(title)
   })
 
-  test('Slots', () => {
+  test('Slots', async () => {
     expect(actions.html()).toContain(actionsContent)
     expect(content.html()).toContain(mainContent)
   })

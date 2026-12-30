@@ -4,34 +4,35 @@ import { streams, options, favorites } from '../../../mockData/mockData'
 
 describe('Streamlist', () => {
   const wrapper = mount(Streamlist, {
-    propsData: {
+    props: {
       streams: streams,
       options: options,
       favorites: favorites,
       appHover: false
-    }
+    },
+    global: { mocks: { $store: { commit: jest.fn() } } }
   })
 
   const streamsElts = wrapper.findAll('.stream')
 
-  test('streams', () => {
+  test('streams', async () => {
     expect(streamsElts.length).toBe(streams.length)
   })
 
-  test('layoutClass', () => {
+  test('layoutClass', async () => {
     expect(wrapper.vm.layoutClass).toBe(
       `streams--layout-${options.currentLayout.id}`
     )
   })
 
-  test('streamLengthClass', () => {
+  test('streamLengthClass', async () => {
     expect(wrapper.vm.streamLengthClass).toBe(`streams--${streams.length}`)
   })
 
-  test('placeholder slot', () => {
+  test('placeholder slot', async () => {
     expect(wrapper.find('.placeholder').exists()).toBe(false)
 
-    wrapper.setProps({ streams: [] })
+    await wrapper.setProps({ streams: [] })
     expect(wrapper.find('.placeholder').exists()).toBe(true)
   })
 })

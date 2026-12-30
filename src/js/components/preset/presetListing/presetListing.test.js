@@ -1,4 +1,4 @@
-import { mount, createLocalVue } from '@vue/test-utils'
+import { mount } from '@vue/test-utils'
 import Vuex from 'vuex'
 import PresetListing from './PresetListing.vue'
 import { storeConfig } from './../../../store'
@@ -6,8 +6,6 @@ import { cloneDeep } from 'lodash'
 
 let wrapper
 let store
-const localVue = createLocalVue()
-localVue.use(Vuex)
 const preset = {
   name: 'preset',
   streams: [
@@ -28,39 +26,40 @@ const preset = {
 beforeEach(() => {
   store = new Vuex.Store(cloneDeep(storeConfig))
   wrapper = mount(PresetListing, {
-    propsData: {
+    props: {
       preset: cloneDeep(preset),
       editMode: false,
       smallInterface: false
     },
-    store,
-    localVue
+    global: { plugins: [store] }
   })
   store.commit('setPresets', cloneDeep([preset]))
 })
 
 afterEach(() => {
-  wrapper.destroy()
+  wrapper.unmount()
 })
 
 describe('PresetListing', () => {
-  test('editMode', () => {
+  test('editMode', async () => {
     expect(wrapper.find('.preset-listing-edit').exists()).toBe(false)
 
-    wrapper.setProps({ editMode: true })
+    await wrapper.setProps({ editMode: true })
 
     expect(wrapper.find('.preset-listing-edit').exists()).toBe(true)
   })
 
-  test('emptyPresetName', () => {
+  test('emptyPresetName', async () => {
     expect(wrapper.vm.emptyPresetName).toBe(false)
 
-    wrapper.setData({ presetName: '' })
+    wrapper.vm.presetName = ''
+
+    await wrapper.vm.$nextTick()
 
     expect(wrapper.vm.emptyPresetName).toBe(true)
   })
 
-  test('nameChange', () => {
+  test('nameChange', async () => {
     expect(wrapper.vm.presetName).toBe(preset.name)
 
     wrapper.vm.nameChange('preset 2')
@@ -68,33 +67,33 @@ describe('PresetListing', () => {
     expect(wrapper.vm.presetName).toBe('preset 2')
   })
 
-  test('deleteStreamFromPreset', () => {
-    wrapper.setProps({ editMode: true })
+  test('deleteStreamFromPreset', async () => {
+    await wrapper.setProps({ editMode: true })
 
     // Click stream delete button
-    wrapper.find('.preset-listing-item .button--tertiary').trigger('click')
+    await wrapper.find('.preset-listing-item .button--tertiary').trigger('click')
     expect(wrapper.vm.preset.streams).toStrictEqual(
       cloneDeep([preset.streams[1]])
     )
   })
 
-  test('loadPreset', () => {
+  test('loadPreset', async () => {
     expect(store.state.streams.length).toStrictEqual(0)
 
     // Click preset delete button
-    wrapper.find('.button--accent').trigger('click')
+    await wrapper.find('.button--accent').trigger('click')
     expect(store.state.streams.length).toStrictEqual(preset.streams.length)
   })
 
-  test('deletePreset', () => {
+  test('deletePreset', async () => {
     expect(store.state.streamPresets).toStrictEqual(cloneDeep([preset]))
 
     // Click preset delete button
-    wrapper.find('.input-container .button--tertiary').trigger('click')
+    await wrapper.find('.input-container .button--tertiary').trigger('click')
     expect(store.state.streamPresets).toStrictEqual([])
   })
 
-  test('newPresetStream', () => {
+  test('newPresetStream', async () => {
     expect(store.state.streamPresets).toStrictEqual(cloneDeep([preset]))
 
     wrapper.vm.newPresetStream('twitch')
@@ -103,7 +102,7 @@ describe('PresetListing', () => {
     )
   })
 
-  test('new YouTube live stream keeps its provider in the preset', () => {
+  test('new YouTube live stream keeps its provider in the preset', async () => {
     wrapper.vm.newPresetStream(
       'https://www.youtube.com/live/dQw4w9WgXcQ'
     )

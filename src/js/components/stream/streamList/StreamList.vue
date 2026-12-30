@@ -5,6 +5,7 @@
       class="streams"
       :class="[layoutClass, streamLengthClass, {'many-streams': streams.length >= 4}]"
       v-model="orderedStreams"
+      item-key="embedPlayerID"
       @start="drag=true"
       @end="drag=false"
       ghostClass="ghost"
@@ -14,17 +15,17 @@
       fallbackTolerance="1"
       removeCloneOnHide="false"
     >
-      <stream-item
-        class="draggable stream"
-        v-for="(stream, index) in streams"
-        :key="stream.embedPlayerID"
-        :stream="stream"
-        :numStreams="streams.length"
-        :isFirstStream="index === 0"
-        :hover="drag"
-        :favorites="favorites"
-        :smallInterface="smallInterface"
-      />
+      <template #item="{ element: stream, index }">
+        <stream-item
+          class="draggable stream"
+          :stream="stream"
+          :numStreams="streams.length"
+          :isFirstStream="index === 0"
+          :hover="drag"
+          :favorites="favorites"
+          :smallInterface="smallInterface"
+        />
+      </template>
     </draggable>
     <div v-else class="placeholder">
       <slot name="placeholder"></slot>

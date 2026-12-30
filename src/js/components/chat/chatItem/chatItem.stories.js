@@ -1,4 +1,4 @@
-import { storiesOf } from '@storybook/vue'
+
 import { streams } from './../../../mockData'
 
 import ChatItem from './ChatItem.vue'
@@ -8,7 +8,11 @@ const chat = {
   index: 0
 }
 
-storiesOf('Chat Item', module).add('Normal', () => ({
+export default {
+  title: 'Chat Item'
+}
+
+export const Normal = () => ({
   components: { ChatItem },
   data () {
     return {
@@ -22,4 +26,5 @@ storiesOf('Chat Item', module).add('Normal', () => ({
     :chat="chat"
     :remove-available="false"
   ></chat-item>`
-}))
+})
+

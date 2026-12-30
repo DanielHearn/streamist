@@ -1,29 +1,34 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import ListItem from './ListItem.vue'
 
-storiesOf('List Item', module)
-  .add('Normal', () => ({
+export default {
+  title: 'List Item'
+}
+
+export const Normal = () => ({
     components: { ListItem },
     template: `
     <list-item>
-      <template slot="header">
+      <template #header>
         <p>Header</p>
       </template>
-      <template slot="content">
+      <template #content>
         <p>Content</p>
       </template>
   </list-item>`
-  }))
-  .add('With Handle', () => ({
+  })
+
+export const WithHandle = () => ({
     components: { ListItem },
     template: `
     <list-item :handleActive="true">
-      <template slot="header">
+      <template #header>
         <p>Header</p>
       </template>
-      <template slot="content">
+      <template #content>
         <p>Content</p>
       </template>
   </list-item>`
-  }))
+  })
+

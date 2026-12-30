@@ -9,7 +9,7 @@ export default {
   },
   props: {
     streams: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     },
@@ -43,8 +43,12 @@ export default {
     }
   },
   watch: {
-    streams: function () {
-      this.addInitialChat()
+    streams: {
+      // deep: streams are added to the store's array in place
+      deep: true,
+      handler: function () {
+        this.addInitialChat()
+      }
     }
   },
   methods: {
@@ -53,7 +57,7 @@ export default {
     },
     loadChat: function (currentChat, newChatName) {
       const chatIndex = this.chats.indexOf(currentChat)
-      this.$set(this.chats, chatIndex, this.createChatObject(newChatName))
+      this.chats.splice(chatIndex, 1, this.createChatObject(newChatName))
     },
     addChat: function () {
       if (this.chats.length < this.streams.length) {

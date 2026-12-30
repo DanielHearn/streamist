@@ -22,6 +22,14 @@
         >
           <provider-logo provider="youtube" />
         </button>
+        <button
+          type="button"
+          aria-label="Select Kick"
+          title="Kick"
+          @click="selectProvider('kick')"
+        >
+          <provider-logo provider="kick" />
+        </button>
       </div>
     </details>
     <input-form

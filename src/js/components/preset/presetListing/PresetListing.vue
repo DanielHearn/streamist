@@ -1,6 +1,6 @@
 <template>
   <list-item class="preset-listing">
-    <template slot="header">
+    <template #header>
       <div class="column">
         <input
           contenteditable="true"
@@ -15,38 +15,38 @@
           :buttonClasses="'button--accent'"
           :disabled="!orderedStreams.length"
           title="Watch preset"
-          @click.native="loadPreset"
+          @click="loadPreset"
         />
       </div>
     </template>
-    <template slot="content">
-      <div style="margin: 0.25em; margin-top: 0.5em;" v-if="emptyPresetName">
+    <template #content>
+      <div class="menu-item-notice" v-if="emptyPresetName">
         <p class="text-warning">Enter a name for this preset.</p>
       </div>
       <div class="input-container space-between">
         <icon-button
           class="button--secondary"
           v-if="!editMode"
-          @click.native="toggleEditMode"
+          @click="toggleEditMode"
           :iconName="$options.icons.edit"
           title="Edit Preset"
         />
         <icon-button
           class="button--secondary active"
           v-else
-          @click.native="toggleEditMode"
+          @click="toggleEditMode"
           :iconName="$options.icons.close"
           title="Close Preset Editing"
         />
         <icon-button
           class="button--tertiary"
-          @click.native="deletePreset"
+          @click="deletePreset"
           :iconName="$options.icons.remove"
           :hasWarningColor="true"
           title="Delete Preset"
         />
       </div>
-      <div style="margin: 0.25em; margin-top: 0.5em;" v-if="!orderedStreams.length">
+      <div class="menu-item-notice" v-if="!orderedStreams.length">
         <p class="text-warning">No streams in preset, edit preset to add streams.</p>
       </div>
       <div v-if="editMode" class="preset-listing-edit">
@@ -63,18 +63,18 @@
           <draggable
             v-model="orderedStreams"
             v-if="orderedStreams.length"
+            item-key="id"
             @start="drag=true"
             @end="drag=false"
             :handle="'.handle'"
           >
+            <template #item="{ element: stream, index }">
             <list-item
-              v-for="(stream, index) in orderedStreams"
               class="preset-listing-item dark"
-              :key="index"
               :class="{'drag--active': drag}"
               :handleActive="true"
             >
-              <template slot="header">
+              <template #header>
                 <div class="column">
                   <p>
                     <provider-logo :provider="stream.provider" />
@@ -86,11 +86,12 @@
                     :iconName="$options.icons.remove"
                     :buttonClasses="'button--tertiary button--warning'"
                     title="Remove channel from preset"
-                    @click.native="deleteStreamFromPreset(index)"
+                    @click="deleteStreamFromPreset(index)"
                   />
                 </div>
               </template>
             </list-item>
+            </template>
           </draggable>
           <p v-else>No streams in preset</p>
         </item-list>

@@ -17,8 +17,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.1rem;
-      width: 3.25rem;
       min-height: 2.75rem;
+      margin: 0;
       padding: 0.35rem;
       color: $near-white;
       background: $black-dark;
@@ -43,6 +43,12 @@
       margin: 0;
     }
 
+    // The arrow glyph only fills the middle of its 24px icon box,
+    // so pull the box in to even out the visible space on each side.
+    summary .material-icons {
+      margin-right: -0.3rem;
+    }
+
     .stream-provider-options {
       position: absolute;
       top: calc(100% + 0.25rem);
@@ -57,8 +63,11 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 
       button {
+        display: flex;
         justify-content: center;
+        align-items: center;
         min-width: 2.75rem;
+        margin: 0;
         padding: 0.5rem;
         background: transparent;
 
@@ -81,7 +90,7 @@
     gap: 0.2rem;
 
     .stream-provider-picker summary {
-      width: 3rem;
+      padding: 0.35rem;
     }
   }
 }

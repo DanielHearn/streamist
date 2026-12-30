@@ -1,7 +1,12 @@
 <template>
-    <div class="popular-streams" v-bind:class="{ 'popular-streams--placeholder': !$store.state.popularStreams.length, 'popular-streams--single-column': compact }" >
+    <div
+        class="popular-streams"
+        :class="{ 'popular-streams--placeholder': showPlaceholder, 'popular-streams--single-column': compact }"
+        :aria-busy="showPlaceholder ? 'true' : 'false'"
+    >
         <language-selection />
-        <item-list :layout="'grid'" class="popular-streams-list" v-if="$store.state.popularStreams.length">
+        <p v-if="showPlaceholder" class="sr-only" role="status">Loading popular streams</p>
+        <item-list :layout="'grid'" class="popular-streams-list" v-if="hasStreams" aria-label="Popular streams">
             <div
                 v-for="(stream, index) in $store.state.popularStreams"
                 :key="index"
@@ -14,7 +19,7 @@
                 :alt="stream.user_name + '\'s stream thumbnail'"
                 />
                 <list-item class="popular-streams-item">
-                <template slot="header">
+                <template #header>
                     <div class="column">
                     <p>{{ stream.user_name }}</p>
                     </div>
@@ -22,17 +27,18 @@
                     <icon-button
                         :iconName="$options.icons.play"
                         :buttonClasses="'button--accent'"
+                        :title="'Watch ' + stream.user_name"
                     />
                     </div>
                 </template>
-                <template slot="content" v-if="stream.game_name && stream.viewer_count">
+                <template #content v-if="stream.game_name && stream.viewer_count">
                     <div class="column stream-details">
                     <span class="stream-name">
-                        <i class="material-icons">{{ $options.icons.game }}</i>
+                        <i class="material-icons" aria-hidden="true">{{ $options.icons.game }}</i>
                         {{stream.game_name}}
                     </span>
                     <span class="viewer" v-if="!$store.state.smallInterface">
-                        <i class="material-icons">{{ $options.icons.group }}</i>
+                        <i class="material-icons" aria-hidden="true">{{ $options.icons.group }}</i>
                         {{stream.formatted_viewer_count}}k
                     </span>
                     </div>
@@ -40,17 +46,24 @@
                 </list-item>
             </div>
         </item-list>
-        <item-list v-else :layout="'grid'" class="popular-streams-list">
+        <div v-else-if="status === 'error'" class="popular-streams-status" role="alert">
+            <p class="text">Popular streams could not be loaded.</p>
+            <standard-button :buttonClasses="'button--secondary'" @click="retry">Try again</standard-button>
+        </div>
+        <p v-else-if="status === 'empty'" class="text popular-streams-status" role="status">
+            No popular streams right now. Try choosing other languages in Settings.
+        </p>
+        <item-list v-else :layout="'grid'" class="popular-streams-list" aria-hidden="true">
             <div v-for="i in 12" :key="i" class="popular-streams-item-container">
                 <div class="popular-streams-item-image" />
                 <list-item class="popular-streams-item">
-                <template slot="header">
+                <template #header>
                     <div class="column">
                     <p>.</p>
                     </div>
                     <div class="column"></div>
                 </template>
-                <template slot="content">
+                <template #content>
                     <div class="column stream-details">
                     <span class="stream-name"></span>
                     <span>.</span>

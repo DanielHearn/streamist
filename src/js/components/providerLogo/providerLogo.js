@@ -1,5 +1,6 @@
 import twitchLogo from './../../../img/twitch.svg'
 import youtubeLogo from './../../../img/youtube.svg'
+import kickLogo from './../../../img/kick.svg'
 
 export default {
   name: 'provider-logo',
@@ -11,10 +12,14 @@ export default {
   },
   computed: {
     serviceName: function () {
-      return this.provider === 'youtube' ? 'YouTube' : 'Twitch'
+      if (this.provider === 'youtube') return 'YouTube'
+      if (this.provider === 'kick') return 'Kick'
+      return 'Twitch'
     },
     logoSource: function () {
-      return this.provider === 'youtube' ? youtubeLogo : twitchLogo
+      if (this.provider === 'youtube') return youtubeLogo
+      if (this.provider === 'kick') return kickLogo
+      return twitchLogo
     }
   }
 }

@@ -1,11 +1,15 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import { streams } from './../../../mockData'
 import { config } from './../../../config'
 
 import LayoutDemo from './LayoutDemo.vue'
 
-storiesOf('Layout Demo', module).add('Normal', () => ({
+export default {
+  title: 'Layout Demo'
+}
+
+export const Normal = () => ({
   components: { LayoutDemo },
   data () {
     return {
@@ -18,4 +22,5 @@ storiesOf('Layout Demo', module).add('Normal', () => ({
     :layout="layouts[0]"
     :streams="streams"
   />`
-}))
+})
+

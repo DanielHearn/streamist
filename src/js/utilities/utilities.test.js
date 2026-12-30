@@ -14,21 +14,21 @@ describe('parseStreamInput', () => {
     })
   })
 
-  test('keeps bare channel names as Twitch streams', () => {
+  test('keeps bare channel names as Twitch streams', async () => {
     expect(parseStreamInput('lirik')).toEqual({
       streamName: 'lirik',
       provider: 'twitch'
     })
   })
 
-  test('extracts a Twitch channel from its URL when selected', () => {
+  test('extracts a Twitch channel from its URL when selected', async () => {
     expect(parseStreamInput('https://www.twitch.tv/lirik', 'twitch')).toEqual({
       streamName: 'lirik',
       provider: 'twitch'
     })
   })
 
-  test('accepts a YouTube video ID when YouTube is selected', () => {
+  test('accepts a YouTube video ID when YouTube is selected', async () => {
     expect(parseStreamInput('dQw4w9WgXcQ', 'youtube')).toEqual({
       streamName: 'dQw4w9WgXcQ',
       provider: 'youtube',
@@ -48,7 +48,7 @@ describe('parseStreamInput', () => {
     })
   })
 
-  test('recognizes a bare YouTube channel ID without a provider selection', () => {
+  test('recognizes a bare YouTube channel ID without a provider selection', async () => {
     expect(parseStreamInput('UC_x5XG1OV2P6uZZ5FSM9Ttw')).toEqual({
       streamName: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
       provider: 'youtube',
@@ -65,7 +65,7 @@ describe('parseStreamInput', () => {
     expect(parseStreamInput(input, 'youtube')).toBeNull()
   })
 
-  test('rejects an input that does not match the selected platform', () => {
+  test('rejects an input that does not match the selected platform', async () => {
     expect(
       parseStreamInput('https://youtu.be/dQw4w9WgXcQ', 'twitch')
     ).toBeNull()
@@ -81,7 +81,7 @@ describe('parseStreamInput', () => {
   })
 })
 
-test('shares YouTube streams alongside legacy Twitch channel links', () => {
+test('shares YouTube streams alongside legacy Twitch channel links', async () => {
   insertURLStreamParams([
     { streamName: 'dQw4w9WgXcQ', provider: 'youtube' },
     {

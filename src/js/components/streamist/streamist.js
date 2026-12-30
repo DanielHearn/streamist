@@ -1,22 +1,49 @@
+import { defineAsyncComponent, h } from 'vue'
 import IconButton from './../inputs/buttons/iconButton/IconButton.vue'
 import StreamInput from './../streamInput/StreamInput.vue'
 import ListItem from './../list/listItem/ListItem.vue'
 import ItemList from './../list/list/ItemList.vue'
 
-import LayoutMenu from './../menu/layoutMenu/LayoutMenu.vue'
-import HistoryMenu from './../menu/historyMenu/HistoryMenu.vue'
-import PresetMenu from './../menu/presetMenu/PresetMenu.vue'
-import HelpMenu from './../menu/helpMenu/HelpMenu.vue'
-import AboutMenu from './../menu/aboutMenu/AboutMenu.vue'
 import SideMenu from './../menu/sideMenu/SideMenu.vue'
-import FavoritesMenu from './../menu/favoritesMenu/FavoritesMenu.vue'
-import SettingsMenu from './../menu/settingsMenu/SettingsMenu.vue'
-import PopularStreamsMenu from './../menu/popularStreamsMenu/PopularStreamsMenu.vue'
-import StreamMenu from './../menu/streamMenu/StreamMenu.vue'
 import StreamList from './../stream/streamList/StreamList.vue'
-import Chats from './../chat/chatList/ChatList.vue'
 import PopularStreams from './../popularStreams/PopularStreams.vue'
 import HeartbeatLoading from './../heartbeatLoading/HeartbeatLoading.vue'
+
+// Panels and chat are loaded on first use, which keeps the first page load small.
+// While the code downloads a status message is shown; if the download fails an
+// error message is shown instead of a blank panel.
+const panelLoading = {
+  render () {
+    return h('div', { class: 'menu-status', role: 'status' }, 'Loading…')
+  }
+}
+const panelError = {
+  render () {
+    return h(
+      'div',
+      { class: 'menu-status menu-status--error', role: 'alert' },
+      'This panel could not be loaded. Check your connection, then close it and try again.'
+    )
+  }
+}
+const lazyPanel = loader => defineAsyncComponent({
+  loader,
+  loadingComponent: panelLoading,
+  errorComponent: panelError,
+  delay: 150,
+  timeout: 15000
+})
+
+const LayoutMenu = lazyPanel(() => import('./../menu/layoutMenu/LayoutMenu.vue'))
+const HistoryMenu = lazyPanel(() => import('./../menu/historyMenu/HistoryMenu.vue'))
+const PresetMenu = lazyPanel(() => import('./../menu/presetMenu/PresetMenu.vue'))
+const HelpMenu = lazyPanel(() => import('./../menu/helpMenu/HelpMenu.vue'))
+const AboutMenu = lazyPanel(() => import('./../menu/aboutMenu/AboutMenu.vue'))
+const FavoritesMenu = lazyPanel(() => import('./../menu/favoritesMenu/FavoritesMenu.vue'))
+const SettingsMenu = lazyPanel(() => import('./../menu/settingsMenu/SettingsMenu.vue'))
+const PopularStreamsMenu = lazyPanel(() => import('./../menu/popularStreamsMenu/PopularStreamsMenu.vue'))
+const StreamMenu = lazyPanel(() => import('./../menu/streamMenu/StreamMenu.vue'))
+const Chats = lazyPanel(() => import('./../chat/chatList/ChatList.vue'))
 
 import { copyToClipboard } from './../../utilities'
 
@@ -107,6 +134,12 @@ export default {
       iconName: Icons.settings
     }
   ],
+  provide: function () {
+    // Descendants (e.g. the popular streams "Try again" button) call this to retry loading.
+    return {
+      retryPopularStreams: this.retryPopularStreams
+    }
+  },
   data: function () {
     return {
       appHover: false,
@@ -123,6 +156,10 @@ export default {
       return this.$store.state.streams.filter(
         stream => !stream.provider || stream.provider === 'twitch'
       )
+    },
+    // True only while an option panel is actually visible on screen.
+    optionPanelOpen () {
+      return this.menuItemActive && this.$store.state.options.menuVisible && this.$store.state.options.navVisible
     }
   },
   watch: {
@@ -169,7 +206,7 @@ export default {
       )
       if (!parsedStream) {
         this.streamInputError =
-          'Enter a Twitch channel or URL, or a YouTube channel ID, video ID, or live video URL.'
+          'Enter a Twitch or Kick channel or URL, or a YouTube channel ID, video ID, or live video URL.'
         return
       }
       this.streamInputError = ''
@@ -216,6 +253,13 @@ export default {
               if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
                 this.addStreamObject(
                   createStreamObject(videoId, generateID(), 'youtube', 'video')
+                )
+              }
+            } else if (newChannel.startsWith('kick:')) {
+              const kickChannel = newChannel.slice('kick:'.length)
+              if (/^[A-Za-z0-9_-]{1,64}$/.test(kickChannel)) {
+                this.addStreamObject(
+                  createStreamObject(kickChannel, generateID(), 'kick')
                 )
               }
             } else {
@@ -310,14 +354,40 @@ export default {
     },
 
     getHomePageContent: async function () {
+      const accessToken = this.$store.state.accessToken
+      if (!accessToken) return false
+
+      this.$store.commit('setPopularStreamsStatus', 'loading')
+      try {
+        await this.fetchPopularStreams(accessToken)
+        this.$store.commit(
+          'setPopularStreamsStatus',
+          this.$store.state.popularStreams.length ? 'ready' : 'empty'
+        )
+      } catch (error) {
+        warn('Could not load popular streams')
+        warn(error)
+        this.$store.commit('setPopularStreamsStatus', 'error')
+      }
+      return true
+    },
+    retryPopularStreams: function () {
+      if (this.$store.state.accessToken) {
+        this.getHomePageContent()
+      } else {
+        this.loadAPI()
+      }
+    },
+    fetchPopularStreams: async function (accessToken) {
       const thumbnailWidth = '480'
       const thumbnailHeight = '270'
       const twitchUrlRoot = 'https://twitch.tv/'
-      const accessToken = this.$store.state.accessToken
-      if(!accessToken) return false
 
       const formattedLanguages = this.$store.state.options.popularStreamLanguages.map(language => language.value)
       const topStreams = await getTopStreams(accessToken, 20, formattedLanguages)
+      if (!Array.isArray(topStreams)) {
+        throw new Error('Unexpected response when loading top streams')
+      }
       this.$store.commit('setTopStreamsRetrieved', topStreams.length)
       if (topStreams.length) {
         this.$store.commit('setTopStreams', topStreams)
@@ -387,14 +457,28 @@ export default {
     checkMenu: function (currentMenu) {
       this.menuItemActive = currentMenu.length > 0
     },
+    closeOpenMenu: function () {
+      if (this.$refs.sideMenu) {
+        this.$refs.sideMenu.closeMenu()
+      }
+    },
     copyUrl: function () {
       copyToClipboard(window.location.href)
     },
     loadAPI: async function () {
-      const accessData = await getAccessToken()
-      if (accessData.access_token && accessData.expires_in > 0) {
-        this.$store.commit('setAccessToken', accessData.access_token)
-        this.getHomePageContent()
+      this.$store.commit('setPopularStreamsStatus', 'loading')
+      try {
+        const accessData = await getAccessToken()
+        if (accessData.access_token && accessData.expires_in > 0) {
+          this.$store.commit('setAccessToken', accessData.access_token)
+          this.getHomePageContent()
+        } else {
+          throw new Error('No access token returned from Twitch')
+        }
+      } catch (error) {
+        warn('Could not connect to Twitch')
+        warn(error)
+        this.$store.commit('setPopularStreamsStatus', 'error')
       }
     }
   },

@@ -1,18 +1,22 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import ControlBar from './ControlBar.vue'
 import IconButton from './../inputs/buttons/iconButton/IconButton.vue'
 
 import Icons from './../../icons'
 
-storiesOf('Control Bar', module)
-  .add('No Content', () => ({
+export default {
+  title: 'Control Bar'
+}
+
+export const NoContent = () => ({
     components: { ControlBar, IconButton },
     template: ` 
     <control-bar>
     </control-bar>`
-  }))
-  .add('With Content', () => ({
+  })
+
+export const WithContent = () => ({
     components: { ControlBar, IconButton },
     data () {
       return {
@@ -32,4 +36,5 @@ storiesOf('Control Bar', module)
         :iconName="icons.remove"
       />
     </control-bar>`
-  }))
+  })
+

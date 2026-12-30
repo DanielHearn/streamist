@@ -1,10 +1,14 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import { history } from '../../../mockData/mockData'
 
 import StreamHistoryControls from './StreamHistoryControls.vue'
 
-storiesOf('Stream History Controls', module).add('Normal', () => ({
+export default {
+  title: 'Stream History Controls'
+}
+
+export const Normal = () => ({
   components: { StreamHistoryControls },
   data () {
     return {
@@ -15,4 +19,5 @@ storiesOf('Stream History Controls', module).add('Normal', () => ({
     <stream-history-controls
     :stream-history="streamHistory"
   />`
-}))
+})
+

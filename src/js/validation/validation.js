@@ -5,7 +5,7 @@ const streamItem = yup
   .shape({
     id: yup.string().required(),
     streamName: yup.string().required(),
-    provider: yup.string().oneOf(['twitch', 'youtube']).optional(),
+    provider: yup.string().oneOf(['twitch', 'youtube', 'kick']).optional(),
     streamType: yup.string().oneOf(['video', 'channel']).optional(),
     dateAdded: yup
       .date()

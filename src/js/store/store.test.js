@@ -21,7 +21,7 @@ const {
   updatePreset
 } = mutations
 
-test('set smallInterface to true', () => {
+test('set smallInterface to true', async () => {
   const state = cloneDeep(defaultData)
 
   setSmallInterface(state, true)
@@ -29,7 +29,7 @@ test('set smallInterface to true', () => {
   expect(state.smallInterface).toEqual(true)
 })
 
-test('set smallInterface to false', () => {
+test('set smallInterface to false', async () => {
   const state = cloneDeep(defaultData)
 
   setSmallInterface(state, false)
@@ -37,7 +37,7 @@ test('set smallInterface to false', () => {
   expect(state.smallInterface).toEqual(false)
 })
 
-test('set topStreams', () => {
+test('set topStreams', async () => {
   const state = cloneDeep(defaultData)
   const topStreams = [
     {
@@ -87,7 +87,7 @@ test('set topStreams', () => {
   expect(state.topStreams).toEqual(topStreams)
 })
 
-test('set setTwitchGameInfo', () => {
+test('set setTwitchGameInfo', async () => {
   const state = cloneDeep(defaultData)
   const twitchGameInfo = {
     '18122': {
@@ -115,7 +115,7 @@ test('set setTwitchGameInfo', () => {
   expect(state.twitchGameInfo).toEqual(twitchGameInfo)
 })
 
-test('add stream', () => {
+test('add stream', async () => {
   const state = cloneDeep(defaultData)
   const stream = {
     streamName: 'lirik',
@@ -130,7 +130,7 @@ test('add stream', () => {
   expect(state.streams).toEqual([expected])
 })
 
-test('remove stream', () => {
+test('remove stream', async () => {
   const state = cloneDeep(defaultData)
   const stream = {
     streamName: 'lirik',
@@ -147,7 +147,7 @@ test('remove stream', () => {
   expect(state.streams).toEqual([])
 })
 
-test('set streams', () => {
+test('set streams', async () => {
   const state = cloneDeep(defaultData)
   const streams = [
     {
@@ -161,7 +161,7 @@ test('set streams', () => {
   expect(state.streams).toEqual(streams)
 })
 
-test('set options', () => {
+test('set options', async () => {
   const state = cloneDeep(defaultData)
   const options = Object.assign({}, defaultData.options)
   setOptions(state, options)
@@ -169,7 +169,7 @@ test('set options', () => {
   expect(state.options).toEqual(options)
 })
 
-test('add stream to history', () => {
+test('add stream to history', async () => {
   const state = cloneDeep(defaultData)
   const stream = {
     streamName: 'lirik',
@@ -181,7 +181,7 @@ test('add stream to history', () => {
   expect(state.streamHistory).toEqual([stream])
 })
 
-test('history keeps same-named streams from different providers', () => {
+test('history keeps same-named streams from different providers', async () => {
   const state = cloneDeep(defaultData)
   const twitchStream = {
     streamName: 'same-name',
@@ -201,7 +201,7 @@ test('history keeps same-named streams from different providers', () => {
   expect(state.streamHistory).toHaveLength(2)
 })
 
-test('set history', () => {
+test('set history', async () => {
   const state = cloneDeep(defaultData)
   const favorites = [
     {
@@ -215,7 +215,7 @@ test('set history', () => {
   expect(state.streamHistory).toEqual(favorites)
 })
 
-test('add stream to favorites', () => {
+test('add stream to favorites', async () => {
   const state = cloneDeep(defaultData)
   const stream = {
     streamName: 'lirik',
@@ -227,7 +227,7 @@ test('add stream to favorites', () => {
   expect(state.streamFavorites).toEqual([stream])
 })
 
-test('remove stream from favorites', () => {
+test('remove stream from favorites', async () => {
   const state = cloneDeep(defaultData)
   const stream = {
     streamName: 'lirik',
@@ -241,7 +241,7 @@ test('remove stream from favorites', () => {
   expect(state.streamFavorites).toEqual([])
 })
 
-test('set favorites', () => {
+test('set favorites', async () => {
   const state = cloneDeep(defaultData)
   const favorites = [
     {
@@ -255,7 +255,7 @@ test('set favorites', () => {
   expect(state.streamFavorites).toEqual(favorites)
 })
 
-test('set presets', () => {
+test('set presets', async () => {
   const state = cloneDeep(defaultData)
   const presets = [
     {
@@ -281,7 +281,7 @@ test('set presets', () => {
   expect(state.streamPresets).toEqual(presets)
 })
 
-test('update presets', () => {
+test('update presets', async () => {
   const state = cloneDeep(defaultData)
   const preset = {
     name: 'Preset 1',
@@ -311,7 +311,7 @@ test('update presets', () => {
   expect(state.streamPresets).toEqual([updatedpreset])
 })
 
-test('add preset to presets', () => {
+test('add preset to presets', async () => {
   const state = cloneDeep(defaultData)
   const preset = {
     name: 'Preset 1',
@@ -335,7 +335,7 @@ test('add preset to presets', () => {
   expect(state.streamPresets).toEqual([preset])
 })
 
-test('remove preset from presets', () => {
+test('remove preset from presets', async () => {
   const state = cloneDeep(defaultData)
   const preset = {
     name: 'Preset 1',
