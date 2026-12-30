@@ -4,12 +4,50 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta name="description" content="Watch multiple Twitch and YouTube live streams at once.">
+    <title>Streamist: Watch Multiple Twitch, YouTube and Kick Streams</title>
+    <meta name="description" content="Watch several Twitch, YouTube and Kick live streams side by side in one free browser page, with Twitch chat, layouts and shareable links.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.danielhearn.co.uk/streamist/">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Streamist">
+    <meta property="og:title" content="Streamist: Watch Multiple Twitch, YouTube and Kick Streams">
+    <meta property="og:description" content="Watch several live streams side by side in one browser page, with Twitch chat, layouts and shareable links.">
+    <meta property="og:url" content="https://www.danielhearn.co.uk/streamist/">
+    <meta property="og:image" content="https://www.danielhearn.co.uk/streamist/img/og-image.jpg">
+    <meta property="og:image:alt" content="Streamist showing several live streams in a grid">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Streamist: Watch Multiple Twitch, YouTube and Kick Streams">
+    <meta name="twitter:description" content="Watch several live streams side by side in one browser page, with Twitch chat, layouts and shareable links.">
+    <meta name="twitter:image" content="https://www.danielhearn.co.uk/streamist/img/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Streamist",
+      "url": "https://www.danielhearn.co.uk/streamist/",
+      "description": "A single-page web app for watching several Twitch, YouTube and Kick live streams side by side, with Twitch chat, layouts, presets and shareable links.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "featureList": [
+        "Watch multiple Twitch, YouTube and Kick live streams at once",
+        "Flexible stream layouts",
+        "Twitch chat alongside streams",
+        "Favorites and presets",
+        "Recent history",
+        "Shareable links that keep the current view"
+      ]
+    }
+    </script>
+
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
 
     <script src='https://embed.twitch.tv/embed/v1.js'></script>
     <link href="https://fonts.googleapis.com/css?family=Material+Icons|Inter:400,500,600&display=swap" rel="stylesheet">
-    <title>Streamist - Multiple Twitch and YouTube Live Viewer</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="<%= BASE_URL %>apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="<%= BASE_URL %>favicon-32x32.png">
@@ -20,7 +58,21 @@
     <noscript>
       <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
     </noscript>
-    <div id="streamist"></div>
+    <div id="streamist">
+      <!-- Shown until the app loads, and to crawlers that don't run JavaScript. Vue replaces this when it mounts. -->
+      <main>
+        <h1>Streamist: watch multiple Twitch, YouTube and Kick streams side by side</h1>
+        <p>Streamist is a free web app for watching several live streams at once. Add channels or videos from Twitch, YouTube and Kick, arrange them in a layout, follow Twitch chat alongside them, and save the groups you watch most often as presets.</p>
+        <ul>
+          <li>Multi-stream viewing for Twitch, YouTube and Kick live streams</li>
+          <li>Flexible layouts, with drag-and-drop reordering</li>
+          <li>Twitch chat alongside your streams</li>
+          <li>Favorites, presets and recent history</li>
+          <li>Shareable links that keep your streams, layout and chat setup</li>
+          <li>Popular live streams to discover what is on now</li>
+        </ul>
+      </main>
+    </div>
     <!-- built files will be auto injected -->
   </body>
 </html>
