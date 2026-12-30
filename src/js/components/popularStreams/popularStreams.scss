@@ -143,17 +143,40 @@ $popular-card-radius: $content-border-radius;
         color: transparent;
       }
     }
+    // Thumbnail areas get a faint shimmer sweep so the loading state reads as active.
     .popular-streams-item-image {
       width: 100%;
       height: auto;
       aspect-ratio: 16 / 9;
+      background-color: $black-dark;
+      background-image: linear-gradient(
+        100deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.035) 50%,
+        transparent 65%
+      );
+      background-size: 250% 100%;
+      background-repeat: no-repeat;
+      animation: popular-thumbnail-shimmer 3.4s ease-in-out infinite;
     }
+  }
+}
+
+@keyframes popular-thumbnail-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .popular-streams .popular-streams-item-container:hover {
     transform: none;
+  }
+  .popular-streams.popular-streams--placeholder .popular-streams-item-image {
+    animation: none;
   }
 }
 
