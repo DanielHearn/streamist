@@ -202,7 +202,9 @@ nav {
 .intro-content {
   text-align: center;
   color: $white;
-  padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 3vw, 2.5rem) 1.5rem;
+  // The top padding is at least as tall as the nav toggle arrow (about 2.75rem),
+  // plus a gap, so the app name and subtitle sit below it instead of under it.
+  padding: clamp(3.5rem, 8vh, 4.5rem) clamp(1rem, 3vw, 2.5rem) 1.5rem;
   flex: 1 auto;
   display: grid;
   grid-template-columns: 1fr;
