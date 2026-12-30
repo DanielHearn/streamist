@@ -47,7 +47,7 @@
   z-index: 30;
 }
 
-#streamist:not(.small-interface) #main > .menu.visible .menu-content {
+#main > .menu.visible .menu-content {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -144,7 +144,20 @@ nav {
   }
 }
 
+// Small interface: the panel sits in the flow beside the tab column instead of
+// floating over the streams. The class is on the app's own #streamist (the inner
+// one), so it is checked here as an ancestor rather than with :not() above.
 .small-interface {
+  // Open: the menu takes the full width, with the tab column kept on the left.
+  // Scoped to .active so the collapsed tab column stays narrow.
+  #main > .menu.visible.active {
+    flex: 1 auto;
+    justify-content: flex-start;
+  }
+  #main > .menu.visible .menu-content {
+    position: static;
+    box-shadow: none;
+  }
   .menu.active {
     flex: 1 auto;
     .menu-content {
