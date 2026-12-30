@@ -199,6 +199,8 @@ export default {
     },
     "$store.state.options.popularStreamLanguages": {
       handler: function() {
+        // Drop the old streams so their thumbnails don't stay on screen while the new ones load
+        this.$store.commit('setPopularStreams', [])
         this.getHomePageContent()
       },
       immediate: false

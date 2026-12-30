@@ -9,7 +9,7 @@
         <item-list :layout="'grid'" class="popular-streams-list" v-if="hasStreams" aria-label="Popular streams">
             <div
                 v-for="(stream, index) in $store.state.popularStreams"
-                :key="index"
+                :key="stream.id || index"
                 v-on:click="addPopularStream(stream)"
                 class="popular-streams-item-container"
             >
