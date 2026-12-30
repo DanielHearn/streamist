@@ -5,43 +5,35 @@
     v-on:close-menu-item="$emit('close-menu')"
   >
     <div class="menu-item-row" slot="content">
-          <div class="menu-item-row menu-item-row--spaced">
-        <p class="text-heading">Chat Location</p>
-        <div class="radio-container">
-          <div class="radio-option">
-            <label for="left">
-              Left
-              <input class="radio" type="radio" id="left" value="left" v-model="chatLocation" />
-              <span class="input">
-                <i v-if="chatLocation === 'left'" class="material-icons">{{$options.icons.apply}}</i>
-                <i v-else class="material-icons"></i>
-              </span>
-            </label>
-          </div>
-          <div class="radio-option">
-            <label for="right">
-              Right
-              <input
-                class="radio"
-                type="radio"
-                id="right"
-                value="right"
-                v-model="chatLocation"
-              />
-              <span class="input">
-                <i v-if="chatLocation === 'right'" class="material-icons">{{$options.icons.apply}}</i>
-                <i v-else class="material-icons"></i>
-              </span>
-            </label>
-          </div>
+      <div class="menu-item-row">
+        <p class="text-sub-heading">Chat location</p>
+        <div class="segmented" role="group" aria-label="Chat location">
+          <button
+            type="button"
+            class="segmented__option"
+            :class="{'active': chatLocation === 'left'}"
+            :aria-pressed="chatLocation === 'left' ? 'true' : 'false'"
+            @click="chatLocation = 'left'"
+          >Left</button>
+          <button
+            type="button"
+            class="segmented__option"
+            :class="{'active': chatLocation === 'right'}"
+            :aria-pressed="chatLocation === 'right' ? 'true' : 'false'"
+            @click="chatLocation = 'right'"
+          >Right</button>
         </div>
+      </div>
+      <div class="menu-item-row">
+        <p class="text-sub-heading">Layout</p>
+        <p class="text sub-text">Select a layout to apply it to your streams.</p>
       </div>
       <div class="layouts-demo-container">
         <item-list>
           <layout-demo
             v-for="layout in $options.config.availableLayouts"
             :key="layout.id"
-            :class="{'active': currentLayout.id === layout.id}"
+            :active="currentLayout.id === layout.id"
             :small-interface="smallInterface"
             :layout="layout"
             :streams="streams"
@@ -54,3 +46,7 @@
 </template>
 
 <script src="./layoutMenu.js"></script>
+
+<style lang="scss">
+@import "./layoutMenu.scss";
+</style>

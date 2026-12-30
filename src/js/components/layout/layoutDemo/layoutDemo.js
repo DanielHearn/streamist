@@ -23,6 +23,19 @@ export default {
       type: Boolean,
       default: false,
       required: false
+    },
+    active: {
+      type: Boolean,
+      default: false,
+      required: false
+    }
+  },
+  methods: {
+    onKeydown: function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        this.$emit('change-layout', this.layout)
+      }
     }
   },
   computed: {
