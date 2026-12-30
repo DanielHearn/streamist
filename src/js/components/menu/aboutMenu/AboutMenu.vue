@@ -4,7 +4,7 @@
     :closeTitle="'Close About'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <template slot="content">
+    <template #content>
       <div class="menu-item-row">
         <p class="text">
           Streamist is an open-source project developed by

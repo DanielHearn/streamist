@@ -15,7 +15,7 @@
       type="submit"
     />
     <standard-button v-else type="submit">
-      <template>{{buttonText}}</template>
+      {{buttonText}}
     </standard-button>
   </form>
 </template>

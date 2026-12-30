@@ -1,10 +1,13 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import PresetListing from './PresetListing.vue'
 import { preset } from './../../../mockData'
 
-storiesOf('Preset Listing', module)
-  .add('Normal', () => ({
+export default {
+  title: 'Preset Listing'
+}
+
+export const Normal = () => ({
     components: { PresetListing },
     data () {
       return {
@@ -16,8 +19,9 @@ storiesOf('Preset Listing', module)
   :preset="preset"
   :editMode="false"
   ></preset-listing>`
-  }))
-  .add('Edit Active', () => ({
+  })
+
+export const EditActive = () => ({
     components: { PresetListing },
     data () {
       return {
@@ -29,4 +33,5 @@ storiesOf('Preset Listing', module)
   :preset="preset"
   :editMode="true"
   ></preset-listing>`
-  }))
+  })
+

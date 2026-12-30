@@ -7,6 +7,9 @@ import StandardButton from './../inputs/buttons/standardButton/StandardButton.vu
 
 export default {
     name: 'popular-streams',
+    inject: {
+        retryPopularStreams: { default: () => () => {} }
+    },
     props: {
         compact: {
             type: Boolean,
@@ -35,7 +38,7 @@ export default {
     },
     methods: {
         retry: function () {
-            this.$root.$emit('retry-popular-streams')
+            this.retryPopularStreams()
         },
         addPopularStream: function (stream) {
             const name = stream.clean_username ? stream.clean_username.toLowerCase() : stream.user_name.toLowerCase()

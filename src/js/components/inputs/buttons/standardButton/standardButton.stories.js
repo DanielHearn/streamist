@@ -1,28 +1,34 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import StandardButton from './StandardButton.vue'
 
-storiesOf('Standard Button', module)
-  .add('Normal', () => ({
+export default {
+  title: 'Standard Button'
+}
+
+export const Normal = () => ({
     components: { StandardButton },
     template: `
       <standard-button
         title="Button"
       >Button</standard-button>`
-  }))
-  .add('With ButtonClasses', () => ({
+  })
+
+export const WithButtonClasses = () => ({
     components: { StandardButton },
     template: `
       <standard-button
         :buttonClasses="'button--fill button--accent'"
         title="Button"
       >Button</standard-button>`
-  }))
-  .add('Disabled', () => ({
+  })
+
+export const Disabled = () => ({
     components: { StandardButton },
     template: `
       <standard-button
         :disabled="true"
         title="Button"
       >Button</standard-button>`
-  }))
+  })
+

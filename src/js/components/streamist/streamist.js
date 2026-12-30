@@ -1,3 +1,4 @@
+import { defineAsyncComponent, h } from 'vue'
 import IconButton from './../inputs/buttons/iconButton/IconButton.vue'
 import StreamInput from './../streamInput/StreamInput.vue'
 import ListItem from './../list/listItem/ListItem.vue'
@@ -12,23 +13,23 @@ import HeartbeatLoading from './../heartbeatLoading/HeartbeatLoading.vue'
 // While the code downloads a status message is shown; if the download fails an
 // error message is shown instead of a blank panel.
 const panelLoading = {
-  render (h) {
-    return h('div', { class: 'menu-status', attrs: { role: 'status' } }, 'Loading…')
+  render () {
+    return h('div', { class: 'menu-status', role: 'status' }, 'Loading…')
   }
 }
 const panelError = {
-  render (h) {
+  render () {
     return h(
       'div',
-      { class: 'menu-status menu-status--error', attrs: { role: 'alert' } },
+      { class: 'menu-status menu-status--error', role: 'alert' },
       'This panel could not be loaded. Check your connection, then close it and try again.'
     )
   }
 }
-const lazyPanel = loader => () => ({
-  component: loader(),
-  loading: panelLoading,
-  error: panelError,
+const lazyPanel = loader => defineAsyncComponent({
+  loader,
+  loadingComponent: panelLoading,
+  errorComponent: panelError,
   delay: 150,
   timeout: 15000
 })
@@ -133,6 +134,12 @@ export default {
       iconName: Icons.settings
     }
   ],
+  provide: function () {
+    // Descendants (e.g. the popular streams "Try again" button) call this to retry loading.
+    return {
+      retryPopularStreams: this.retryPopularStreams
+    }
+  },
   data: function () {
     return {
       appHover: false,
@@ -478,9 +485,6 @@ export default {
   mounted: function () {
     document.addEventListener('mousemove', this.checkMovement, false)
 
-    // Child components (e.g. the popular streams "Try again" button) ask for a retry via the root.
-    this.$root.$on('retry-popular-streams', this.retryPopularStreams)
-
     // Allow exit from hidden nav view
     window.addEventListener(
       'keydown',
@@ -504,9 +508,6 @@ export default {
     if (!this.$store.state.streams.length) {
       this.getHomePageContent()
     }
-  },
-  beforeDestroy: function () {
-    this.$root.$off('retry-popular-streams', this.retryPopularStreams)
   },
   created: async function () {
     // Load stored data and load default data if stored data isn't available

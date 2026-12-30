@@ -4,7 +4,7 @@
     :closeTitle="'Close Settings'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <template slot="actions">
+    <template #actions>
       <div class="menu-item-row">
         <input-form
           v-on:submit="createPreset"
@@ -15,17 +15,17 @@
       </div>
       <div class="menu-item-row">
         <standard-button
-          @click.native="saveCurrentAsPreset"
+          @click="saveCurrentAsPreset"
           :disabled="noStreams"
           :buttonClasses="'button--secondary'"
         >Save Streams as Preset</standard-button>
       </div>
     </template>
 
-    <template slot="content">
+    <template #content>
       <div class="menu-item-row">
         <p class="text" v-if="presetsDisabled">No presets saved</p>
-        <list v-if="!presetsDisabled">
+        <item-list v-if="!presetsDisabled">
           <preset-listing
             v-for="preset in streamPresets"
             :key="preset.id"
@@ -34,7 +34,7 @@
             :small-interface="$store.state.smallInterface"
             v-on:edit-preset="editPreset"
           ></preset-listing>
-        </list>
+        </item-list>
       </div>
     </template>
   </menu-item>

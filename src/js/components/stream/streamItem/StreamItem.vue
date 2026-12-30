@@ -25,19 +25,19 @@
         <icon-button
           :iconName="favorited ? $options.icons.favorite : $options.icons.unfavorite"
           :title="favorited ? 'Remove channel from favorites' : 'Add channel to favorites'"
-          @click.native="favoriteChannel"
+          @click="favoriteChannel"
           :class="['button--favorite']"
         />
         <icon-button
           :iconName="$options.icons.refresh"
           title="Refresh Stream"
-          @click.native="refresh"
+          @click="refresh"
           :class="['button--refresh']"
         />
         <icon-button
           :iconName="$options.icons.remove"
           title="Remove Stream"
-          @click.native="remove"
+          @click="remove"
           :class="['button--remove']"
         />
       </control-bar>

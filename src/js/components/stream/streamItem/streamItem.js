@@ -30,7 +30,7 @@ export default {
     favorites: {
       type: Array,
       required: true,
-      default: []
+      default: () => []
     },
     smallInterface: {
       type: Boolean,
@@ -143,7 +143,7 @@ export default {
             player.setMuted(false)
           }
         })
-      } catch (error) {
+      } catch {
         console.error('Twitch API script is not loaded')
       }
     },
@@ -176,7 +176,7 @@ export default {
   mounted: function () {
     this.displayStream()
   },
-  beforeDestroy: function () {
+  beforeUnmount: function () {
     clearTimeout(this.movementTimer)
   }
 }

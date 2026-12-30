@@ -9,7 +9,7 @@ export default {
   },
   props: {
     streams: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     },

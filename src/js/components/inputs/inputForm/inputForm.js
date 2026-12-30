@@ -4,6 +4,8 @@ import Icons from './../../../icons'
 
 export default {
   name: 'input-form',
+  // Declared so a parent's @submit listener only receives the emitted value, not the DOM submit event.
+  emits: ['submit'],
   components: {
     StandardButton,
     IconButton

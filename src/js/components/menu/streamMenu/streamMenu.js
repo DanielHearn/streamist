@@ -27,12 +27,12 @@ export default {
   icons: Icons,
   props: {
     streams: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     },
     favorites: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     },
@@ -64,9 +64,13 @@ export default {
     orderedStreams: function () {
       this.$store.commit('setStreams', this.orderedStreams)
     },
-    streams: function () {
-      if (this.orderedStreams !== this.streams) {
-        this.orderedStreams = this.streams
+    streams: {
+      // deep: the store mutates the streams array in place (push), which Vue 3 only reports to deep watchers
+      deep: true,
+      handler: function () {
+        if (this.orderedStreams !== this.streams) {
+          this.orderedStreams = this.streams
+        }
       }
     }
   },

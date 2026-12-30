@@ -9,33 +9,33 @@ const chat = {
 
 describe('ChatItem', () => {
   const wrapper = mount(ChatItem, {
-    propsData: {
+    props: {
       streams: streams,
       chat: chat,
       removeAvailable: false
     }
   })
 
-  test('Stream dropdown', () => {
+  test('Stream dropdown', async () => {
     const options = wrapper.findAll('select option')
 
-    expect(options.at(0).text()).toBe(chat.streamName)
+    expect(options[0].text()).toBe(chat.streamName)
     for (let i = 1; i < streams.length; i++) {
-      expect(options.at(i).text()).toBe(streams[i].streamName)
+      expect(options[i].text()).toBe(streams[i].streamName)
     }
   })
 
-  test('id', () => {
+  test('id', async () => {
     expect(wrapper.vm.id).toBe(`embed-chat-${chat.streamName}`)
   })
 
-  test('src', () => {
+  test('src', async () => {
     expect(wrapper.vm.src).toBe(
       `https://www.twitch.tv/embed/${chat.streamName}/chat?parent=${window.location.hostname}`
     )
   })
 
-  test('filteredStreams', () => {
+  test('filteredStreams', async () => {
     expect(wrapper.vm.filteredStreams).toStrictEqual(
       streams.filter(stream => {
         return stream.streamName !== wrapper.vm.newChatName
@@ -43,29 +43,30 @@ describe('ChatItem', () => {
     )
   })
 
-  test('removeAvailable', () => {
+  test('removeAvailable', async () => {
     expect(wrapper.find('button[title="Remove Chat"]').exists()).toBe(false)
-    wrapper.setProps({ removeAvailable: true })
+    await wrapper.setProps({ removeAvailable: true })
 
     expect(wrapper.find('button[title="Remove Chat"]').exists()).toBe(true)
   })
 
-  test('loadChat', () => {
+  test('loadChat', async () => {
     const newName = 'twitchpresents'
-    wrapper.setData({ newChatName: newName })
+    wrapper.vm.newChatName = newName
+    await wrapper.vm.$nextTick()
     wrapper.vm.loadChat()
 
     expect(wrapper.emitted()['load-chat'][0]).toStrictEqual([chat, newName])
   })
 
-  test('removeChat', () => {
-    wrapper.find('button[title="Remove Chat"]').trigger('click')
+  test('removeChat', async () => {
+    await wrapper.find('button[title="Remove Chat"]').trigger('click')
 
     expect(wrapper.emitted()['remove-chat'][0]).toStrictEqual([chat])
   })
 
-  test('refresh hidden', () => {
-    wrapper.find('button[title="Refresh Chat"]').trigger('click')
+  test('refresh hidden', async () => {
+    await wrapper.find('button[title="Refresh Chat"]').trigger('click')
 
     expect(wrapper.vm.chatVisible).toBe(false)
   })

@@ -1,9 +1,13 @@
-import { storiesOf } from '@storybook/vue'
+
 import { streams } from './../../../mockData'
 
 import Chats from './ChatList.vue'
 
-storiesOf('Chat List', module).add('Normal', () => ({
+export default {
+  title: 'Chat List'
+}
+
+export const Normal = () => ({
   components: { Chats },
   data () {
     return {
@@ -14,4 +18,5 @@ storiesOf('Chat List', module).add('Normal', () => ({
     <chats
     :streams="streams"
   ></chats>`
-}))
+})
+

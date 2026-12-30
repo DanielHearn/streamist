@@ -3,6 +3,8 @@ import ProviderLogo from './../providerLogo/ProviderLogo.vue'
 
 export default {
   name: 'stream-input',
+  // Declared so a parent's @submit listener only receives the emitted value, not the DOM submit event.
+  emits: ['submit'],
   components: {
     InputForm,
     ProviderLogo

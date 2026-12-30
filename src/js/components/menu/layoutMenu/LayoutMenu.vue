@@ -4,7 +4,8 @@
     :closeTitle="'Close Layout Options'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <div class="menu-item-row" slot="content">
+    <template #content>
+    <div class="menu-item-row">
       <div class="menu-item-row">
         <p class="text-sub-heading">Chat location</p>
         <div class="segmented" role="group" aria-label="Chat location">
@@ -42,6 +43,7 @@
         </item-list>
       </div>
     </div>
+    </template>
   </menu-item>
 </template>
 

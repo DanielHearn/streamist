@@ -1,23 +1,13 @@
 module.exports = {
-  preset: '@vue/cli-plugin-unit-jest',
-  moduleFileExtensions: [
-    "js",
-    "json",
-    "vue"
-  ],
+  testEnvironment: 'jsdom',
+  moduleFileExtensions: ['js', 'json', 'vue'],
   transform: {
-    ".*\\.(vue)$": "vue-jest",
-    ".*\\.(js)$": "babel-jest"
+    '^.+\\.vue$': '@vue/vue3-jest',
+    '^.+\\.js$': 'babel-jest'
   },
-  testMatch : [
-    "**/**/*.test.js"
-  ],
-  testEnvironment: "jsdom",
-  testEnvironmentOptions: {
-    "browsers": [
-      "chrome",
-      "firefox",
-      "safari"
-    ]
+  moduleNameMapper: {
+    '\\.(svg|png|jpg|scss|css)$': '<rootDir>/config/jest/fileStub.js'
   },
+  testMatch: ['**/*.test.js'],
+  transformIgnorePatterns: ['/node_modules/(?!(vuedraggable|vue-select|sortablejs)/)']
 }

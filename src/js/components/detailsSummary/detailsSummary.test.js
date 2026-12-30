@@ -2,21 +2,21 @@ import { mount } from '@vue/test-utils'
 import DetailsSummary from './DetailsSummary.vue'
 
 describe('DetailsSummary', () => {
-  test('Toggles once clicked', () => {
+  test('Toggles once clicked', async () => {
     const wrapper = mount(DetailsSummary)
 
     const summary = wrapper.find('summary')
-    summary.trigger('click')
+    await summary.trigger('click')
 
     // Check active
-    expect(wrapper.html()).toContain('<details class="details-summary active">')
+    expect(wrapper.html()).toContain('<details class="details-summary active" open="">')
 
-    summary.trigger('click')
+    await summary.trigger('click')
     // Check closed
     expect(wrapper.html()).toContain('<details class="details-summary">')
   })
 
-  test('Slots', () => {
+  test('Slots', async () => {
     const headerContent = '<p>Header Content</p>'
     const mainContent = '<p>Main Content</p>'
     const wrapper = mount(DetailsSummary, {
@@ -33,9 +33,9 @@ describe('DetailsSummary', () => {
     expect(content.html()).toContain(mainContent)
   })
 
-  test('Header classes', () => {
+  test('Header classes', async () => {
     const wrapper = mount(DetailsSummary, {
-      propsData: {
+      props: {
         headerClasses: 'custom-header-class'
       }
     })

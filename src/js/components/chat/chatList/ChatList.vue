@@ -4,7 +4,7 @@
       <standard-button
         class="button--fill"
         :disabled="maxChats"
-        @click.native="addChat"
+        @click="addChat"
         title="Add Chat"
         >Add Chat</standard-button
       >

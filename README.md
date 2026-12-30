@@ -45,14 +45,15 @@ https://www.danielhearn.co.uk/streamist/?stream=channel1,channel2
 
 ## Tech stack
 
-- **Vue 2** with **Vuex** for state management
+- **Vue 3** with **Vuex 4** for state management
 - **SCSS** for styling, with shared variables and mixins
 - **Vue CLI** (webpack) for building and the development server
 - **vuedraggable** for drag-and-drop reordering
 - **date-fns** for relative timestamps in stream history
 - **yup** for input validation
 - **Jest** and **Vue Test Utils** for unit tests
-- **Storybook** for developing and documenting components in isolation
+- **ESLint** (flat config) for linting
+- **Storybook 8** for developing and documenting components in isolation
 - **GitHub Actions** to build and publish to GitHub Pages on every push to `master`
 
 ## Getting started

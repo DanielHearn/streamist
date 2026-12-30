@@ -1,9 +1,12 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import InputForm from './InputForm.vue'
 
-storiesOf('Input Form', module)
-  .add('Normal', () => ({
+export default {
+  title: 'Input Form'
+}
+
+export const Normal = () => ({
     components: { InputForm },
     template: `
     <input-form
@@ -11,8 +14,9 @@ storiesOf('Input Form', module)
     :buttonText="'Button'"
     :buttonIconName="'play'"
   ></input-form>`
-  }))
-  .add('Warning', () => ({
+  })
+
+export const Warning = () => ({
     components: { InputForm },
     template: `
     <input-form
@@ -21,4 +25,5 @@ storiesOf('Input Form', module)
     :buttonIconName="'play'"
     :warning="true"
   ></input-form>`
-  }))
+  })
+

@@ -1,10 +1,14 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import { streams, options, favorites } from '../../../mockData/mockData'
 
 import StreamList from './StreamList.vue'
 
-storiesOf('Stream List', module).add('Normal', () => ({
+export default {
+  title: 'Stream List'
+}
+
+export const Normal = () => ({
   components: { StreamList },
   data () {
     return {
@@ -20,8 +24,11 @@ storiesOf('Stream List', module).add('Normal', () => ({
     :favorites="favorites"
     :appHover="false"
   >
-    <section slot="placeholder">
-      <p>Placeholder</p>
-    </section>
+    <template #placeholder>
+      <section>
+        <p>Placeholder</p>
+      </section>
+    </template>
   </stream-list>`
-}))
+})
+

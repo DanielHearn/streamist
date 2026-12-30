@@ -19,7 +19,7 @@
                 :alt="stream.user_name + '\'s stream thumbnail'"
                 />
                 <list-item class="popular-streams-item">
-                <template slot="header">
+                <template #header>
                     <div class="column">
                     <p>{{ stream.user_name }}</p>
                     </div>
@@ -31,7 +31,7 @@
                     />
                     </div>
                 </template>
-                <template slot="content" v-if="stream.game_name && stream.viewer_count">
+                <template #content v-if="stream.game_name && stream.viewer_count">
                     <div class="column stream-details">
                     <span class="stream-name">
                         <i class="material-icons" aria-hidden="true">{{ $options.icons.game }}</i>
@@ -48,7 +48,7 @@
         </item-list>
         <div v-else-if="status === 'error'" class="popular-streams-status" role="alert">
             <p class="text">Popular streams could not be loaded.</p>
-            <standard-button :buttonClasses="'button--secondary'" @click.native="retry">Try again</standard-button>
+            <standard-button :buttonClasses="'button--secondary'" @click="retry">Try again</standard-button>
         </div>
         <p v-else-if="status === 'empty'" class="text popular-streams-status" role="status">
             No popular streams right now. Try choosing other languages in Settings.
@@ -57,13 +57,13 @@
             <div v-for="i in 12" :key="i" class="popular-streams-item-container">
                 <div class="popular-streams-item-image" />
                 <list-item class="popular-streams-item">
-                <template slot="header">
+                <template #header>
                     <div class="column">
                     <p>.</p>
                     </div>
                     <div class="column"></div>
                 </template>
-                <template slot="content">
+                <template #content>
                     <div class="column stream-details">
                     <span class="stream-name"></span>
                     <span>.</span>

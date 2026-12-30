@@ -1,10 +1,14 @@
-import { storiesOf } from '@storybook/vue'
+
 
 import { history } from '../../../mockData/mockData'
 
 import StreamHistoryItem from './StreamHistoryItem.vue'
 
-storiesOf('Stream History Item', module).add('Normal', () => ({
+export default {
+  title: 'Stream History Item'
+}
+
+export const Normal = () => ({
   components: { StreamHistoryItem },
   data () {
     return {
@@ -17,4 +21,5 @@ storiesOf('Stream History Item', module).add('Normal', () => ({
     :history="history"
     :current-date="currentDate"
   ></stream-history-item>`
-}))
+})
+

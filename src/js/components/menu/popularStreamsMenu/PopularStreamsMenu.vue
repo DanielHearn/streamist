@@ -4,7 +4,7 @@
     :closeTitle="'Close Popular Streams'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <template slot="content">
+    <template #content>
       <div class="menu-item-row no-scroll">
         <popular-streams :compact="true"/>
       </div>

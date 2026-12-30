@@ -4,11 +4,11 @@
     :closeTitle="'Close Settings'"
     v-on:close-menu-item="$emit('close-menu')"
   >
-    <template slot="content">
+    <template #content>
       <div class="menu-item-row">
         <p>This will clear stored options, history, favorites, and presets.</p>
         <standard-button
-          @click.native="clearData"
+          @click="clearData"
           :buttonClasses="'button--secondary'"
         >Clear Application Data</standard-button>
       </div>

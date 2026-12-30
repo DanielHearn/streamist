@@ -11,7 +11,7 @@ export default {
   },
   props: {
     streamHistory: {
-      default: [],
+      default: () => [],
       type: Array,
       required: true
     }

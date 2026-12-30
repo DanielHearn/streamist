@@ -97,7 +97,7 @@ export const parseStreamInput = function (input, provider) {
       let url
       try {
         url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
-      } catch (error) {
+      } catch {
         return null
       }
 
@@ -150,7 +150,7 @@ export const parseStreamInput = function (input, provider) {
       let url
       try {
         url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
-      } catch (error) {
+      } catch {
         return null
       }
       if (!['kick.com', 'www.kick.com'].includes(url.hostname.toLowerCase())) {
@@ -173,7 +173,7 @@ export const parseStreamInput = function (input, provider) {
     let url
     try {
       url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
-    } catch (error) {
+    } catch {
       return null
     }
     if (!['twitch.tv', 'www.twitch.tv', 'm.twitch.tv'].includes(url.hostname.toLowerCase())) {

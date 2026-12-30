@@ -5,7 +5,7 @@
         <icon-button
           :iconName="$store.state.options.menuVisible ? $options.icons.leftArrow : $options.icons.menu"
           :title="$store.state.options.menuVisible ? 'Close Menu' : 'Open Menu'"
-          @click.native="toggleMenu"
+          @click="toggleMenu"
         />
         <h2 class="title">Streamist</h2>
       </div>
@@ -23,20 +23,20 @@
           :iconName="$options.icons.copy"
           :buttonClasses="'button--secondary button--copy'"
           title="Copy Page Link"
-          @click.native="copyUrl"
+          @click="copyUrl"
         />
         <icon-button
           :iconName="$options.icons.fullscreen"
           :buttonClasses="'button--secondary'"
           title="Toggle Fullscreen"
-          @click.native="toggleFullscreen"
+          @click="toggleFullscreen"
         />
         <icon-button
           :disabled="!twitchStreams.length"
           :iconName="$store.state.options.chatVisible && twitchStreams.length ? $options.icons.chat_closed : $options.icons.chat"
           :buttonClasses="'button--secondary'"
           :title="$store.state.options.chatVisible && twitchStreams.length ? 'Close Chat' : 'Open Chat'"
-          @click.native="toggleChat"
+          @click="toggleChat"
         />
       </div>
     </nav>
@@ -46,7 +46,7 @@
       :buttonClasses="'button--secondary'"
       class="nav-toggle-button"
       :title="$store.state.options.navVisible ? 'Hide Interface' : 'Show Interface'"
-      @click.native="toggleNav"
+      @click="toggleNav"
     />
     <div id="main" :class="{'menu-open': optionPanelOpen}">
       <side-menu
@@ -55,7 +55,7 @@
         :menuItems="$options.menuItems"
         v-on:current-menu="checkMenu"
       >
-        <template slot-scope="{ currentMenu, closeMenu }">
+        <template v-slot="{ currentMenu, closeMenu }">
           <stream-menu
             v-if="currentMenu === 'Streams'"
             :streams="$store.state.streams"
@@ -113,13 +113,15 @@
           :favorites="$store.state.streamFavorites"
           :options="$store.state.options"
         >
-          <section slot="placeholder" class="intro-content">
-            <div class="intro-info">
-              <span class="intro-eyebrow">Multiple Live streams</span>
-              <h1 class="intro-title">Streamist</h1>
-            </div>
-            <popular-streams/>
-          </section>
+          <template #placeholder>
+            <section class="intro-content">
+              <div class="intro-info">
+                <span class="intro-eyebrow">Multiple Live streams</span>
+                <h1 class="intro-title">Streamist</h1>
+              </div>
+              <popular-streams/>
+            </section>
+          </template>
         </stream-list>
         <chats
           v-if="twitchStreams.length"

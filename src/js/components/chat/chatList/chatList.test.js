@@ -15,9 +15,9 @@ const chats = [
 ]
 
 describe('ChatList', () => {
-  test('initial stream', () => {
+  test('initial stream', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -27,9 +27,9 @@ describe('ChatList', () => {
     expect(wrapper.vm.chats[0].streamName).toBe(streams[0].streamName)
   })
 
-  test('chatsVisible', () => {
+  test('chatsVisible', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -37,14 +37,14 @@ describe('ChatList', () => {
 
     expect(wrapper.find('.chat-list').exists()).toBe(true)
 
-    wrapper.setProps({ chatsVisible: false })
+    await wrapper.setProps({ chatsVisible: false })
 
     expect(wrapper.find('.chat-list').exists()).toBe(false)
   })
 
-  test('removeAvailable', () => {
+  test('removeAvailable', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -54,12 +54,14 @@ describe('ChatList', () => {
 
     wrapper.vm.chats = cloneDeep(chats)
 
+    await wrapper.vm.$nextTick()
+
     expect(wrapper.vm.removeAvailable).toBe(true)
   })
 
-  test('maxChats', () => {
+  test('maxChats', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -69,12 +71,14 @@ describe('ChatList', () => {
 
     wrapper.vm.chats = cloneDeep(chats)
 
+    await wrapper.vm.$nextTick()
+
     expect(wrapper.vm.maxChats).toBe(true)
   })
 
-  test('createChatObject', () => {
+  test('createChatObject', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -87,36 +91,38 @@ describe('ChatList', () => {
     })
   })
 
-  test('addChat', () => {
+  test('addChat', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
     })
-    wrapper.find('.add-chat-container button').trigger('click')
+    await wrapper.find('.add-chat-container button').trigger('click')
 
     expect(wrapper.findAll('.stream-chat').length).toBe(2)
     expect(wrapper.vm.chats[1].streamName).toBe(streams[1].streamName)
   })
 
-  test('removeChat', () => {
+  test('removeChat', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
     })
     wrapper.vm.chats = cloneDeep(chats)
+    await wrapper.vm.$nextTick()
     wrapper.vm.removeChat(wrapper.vm.chats[1])
+    await wrapper.vm.$nextTick()
 
     expect(wrapper.findAll('.stream-chat').length).toBe(1)
     expect(wrapper.vm.chats[0].streamName).toBe(streams[0].streamName)
   })
 
-  test('getNewChat', () => {
+  test('getNewChat', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
@@ -128,15 +134,17 @@ describe('ChatList', () => {
     })
   })
 
-  test('loadChat', () => {
+  test('loadChat', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: streams,
         chatsVisible: true
       }
     })
 
-    wrapper.setData({ chats: chats.slice(0, 1) })
+    wrapper.vm.chats = chats.slice(0, 1)
+
+    await wrapper.vm.$nextTick()
     expect(wrapper.vm.chats).toStrictEqual([
       {
         streamName: 'twitch',
@@ -153,9 +161,9 @@ describe('ChatList', () => {
     ])
   })
 
-  test('filteredStreams', () => {
+  test('filteredStreams', async () => {
     const wrapper = mount(ChatList, {
-      propsData: {
+      props: {
         streams: [
           {
             streamName: 'twitch',

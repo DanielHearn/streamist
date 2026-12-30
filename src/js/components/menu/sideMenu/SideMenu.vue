@@ -5,7 +5,7 @@
         <icon-button
           v-for="menuitem in menuItems"
           :key="menuitem.itemName"
-          @click.native="loadMenu(menuitem.itemName)"
+          @click="loadMenu(menuitem.itemName)"
           :class="{'active': currentMenu === menuitem.itemName}"
           :buttonClasses="'button--dark button--menu'"
           :iconClasses="'menu-icon'"
@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="menu-content">
-      <slot :currentMenu="currentMenu" :close-menu="closeMenu"></slot>
+      <slot :currentMenu="currentMenu" :closeMenu="closeMenu"></slot>
     </div>
   </div>
 </template>

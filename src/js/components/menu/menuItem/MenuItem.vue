@@ -4,7 +4,7 @@
       <h2 class="text-heading">{{title}}</h2>
       <icon-button
         class="button--secondary"
-        @click.native="$emit('close-menu-item')"
+        @click="$emit('close-menu-item')"
         :title="closeTitle"
         :iconName="$options.icons.close"
       ></icon-button>
