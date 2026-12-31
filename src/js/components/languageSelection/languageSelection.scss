@@ -36,9 +36,16 @@
     .vs__open-indicator {
         fill: $white;
     }
+    // The closed input box: remove the toggle's bottom padding and tighten the inner spacing.
+    .vs__dropdown-toggle {
+        padding: 0;
+    }
+    .vs__actions {
+        padding: 0 2px 0 4px;
+    }
     .vs__search {
         width: 100px;
-        margin: 4px 2px 0px 2px;
+        margin: 2px 2px 0px 2px;
         color: $blue-light;
         background: $black-normal;
     }
@@ -51,7 +58,7 @@
         flex-wrap: wrap;
         gap: 0.25em;
         min-width: 0;
-        padding: 0.25em;
+        padding: 0.1em 0.2em;
     }
     .vs__selected {
         margin: 0;
@@ -59,10 +66,16 @@
         white-space: nowrap;
     }
     .vs__dropdown-menu {
+        // vue-select defaults to 350px; cap the list so it is not taller than its content.
+        max-height: 200px;
+        padding: 2px 0;
         color: $blue-light;
         background: $blue;
         li {
             color: $blue-light;
+        }
+        .vs__dropdown-option {
+            padding: 2px 10px;
         }
     }
 }
