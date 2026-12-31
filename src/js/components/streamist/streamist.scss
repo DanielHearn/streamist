@@ -25,11 +25,24 @@
 }
 
 // Loading and error messages shown inside a panel or chat while it loads.
+// The loading message is kept small and faint and fades in, so it reads as a
+// quiet hint rather than a block of text.
 .menu-status {
   padding: $content-padding;
   color: $very-off-white;
   text-align: center;
   line-height: 1.5;
+}
+
+.menu-status:not(.menu-status--error) {
+  font-size: 0.8rem;
+  opacity: 0.55;
+  animation: menu-status-fade-in 0.3s ease-in both;
+}
+
+@keyframes menu-status-fade-in {
+  from { opacity: 0; }
+  to { opacity: 0.55; }
 }
 
 .menu-status--error {

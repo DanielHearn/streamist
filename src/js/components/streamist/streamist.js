@@ -30,7 +30,8 @@ const lazyPanel = loader => defineAsyncComponent({
   loader,
   loadingComponent: panelLoading,
   errorComponent: panelError,
-  delay: 150,
+  // Only show the loading message if the download is slow, so quick loads never flash it
+  delay: 400,
   timeout: 15000
 })
 
