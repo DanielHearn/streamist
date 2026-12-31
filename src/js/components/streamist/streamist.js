@@ -35,16 +35,39 @@ const lazyPanel = loader => defineAsyncComponent({
   timeout: 15000
 })
 
-const LayoutMenu = lazyPanel(() => import('./../menu/layoutMenu/LayoutMenu.vue'))
-const HistoryMenu = lazyPanel(() => import('./../menu/historyMenu/HistoryMenu.vue'))
-const PresetMenu = lazyPanel(() => import('./../menu/presetMenu/PresetMenu.vue'))
-const HelpMenu = lazyPanel(() => import('./../menu/helpMenu/HelpMenu.vue'))
-const AboutMenu = lazyPanel(() => import('./../menu/aboutMenu/AboutMenu.vue'))
-const FavoritesMenu = lazyPanel(() => import('./../menu/favoritesMenu/FavoritesMenu.vue'))
-const SettingsMenu = lazyPanel(() => import('./../menu/settingsMenu/SettingsMenu.vue'))
-const PopularStreamsMenu = lazyPanel(() => import('./../menu/popularStreamsMenu/PopularStreamsMenu.vue'))
-const StreamMenu = lazyPanel(() => import('./../menu/streamMenu/StreamMenu.vue'))
-const Chats = lazyPanel(() => import('./../chat/chatList/ChatList.vue'))
+const panelLoaders = {
+  LayoutMenu: () => import('./../menu/layoutMenu/LayoutMenu.vue'),
+  HistoryMenu: () => import('./../menu/historyMenu/HistoryMenu.vue'),
+  PresetMenu: () => import('./../menu/presetMenu/PresetMenu.vue'),
+  HelpMenu: () => import('./../menu/helpMenu/HelpMenu.vue'),
+  AboutMenu: () => import('./../menu/aboutMenu/AboutMenu.vue'),
+  FavoritesMenu: () => import('./../menu/favoritesMenu/FavoritesMenu.vue'),
+  SettingsMenu: () => import('./../menu/settingsMenu/SettingsMenu.vue'),
+  PopularStreamsMenu: () => import('./../menu/popularStreamsMenu/PopularStreamsMenu.vue'),
+  StreamMenu: () => import('./../menu/streamMenu/StreamMenu.vue'),
+  Chats: () => import('./../chat/chatList/ChatList.vue')
+}
+const panelComponents = Object.fromEntries(
+  Object.entries(panelLoaders).map(([name, loader]) => [name, lazyPanel(loader)])
+)
+
+// Downloads every panel once the page is idle, so opening one is usually instant.
+// import() caches each module, so the async components reuse these downloads.
+// Skipped when the user has asked to save data.
+const prefetchPanels = () => {
+  if (navigator.connection && navigator.connection.saveData) return
+  const start = () => {
+    Object.values(panelLoaders).forEach(loader => {
+      // A failed prefetch is ignored; the panel's own load shows the error message if needed
+      loader().catch(() => {})
+    })
+  }
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(start, { timeout: 3000 })
+  } else {
+    setTimeout(start, 1000)
+  }
+}
 
 import ToastContainer from './../toastContainer/ToastContainer.vue'
 import { showToast } from './../../notifications/notifications'
@@ -82,20 +105,11 @@ import {
 export default {
   name: 'streamist-app',
   components: {
+    ...panelComponents,
     IconButton,
     StreamInput,
     SideMenu,
     StreamList,
-    Chats,
-    LayoutMenu,
-    HistoryMenu,
-    PresetMenu,
-    HelpMenu,
-    AboutMenu,
-    FavoritesMenu,
-    SettingsMenu,
-    PopularStreamsMenu,
-    StreamMenu,
     ItemList,
     ListItem,
     HeartbeatLoading,
@@ -530,6 +544,7 @@ export default {
     }
   },
   mounted: function () {
+    prefetchPanels()
     document.addEventListener('mousemove', this.checkMovement, false)
 
     // Allow exit from hidden nav view
